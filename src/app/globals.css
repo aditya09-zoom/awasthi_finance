@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color: #0B1B3F;
+    background-color: #F8FAFC;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F8FAFC;
+    color: #0B1B3F;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* High-contrast accessible focus ring */
+  :where(a:any-link, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 3px solid #D4AF37;
+    outline-offset: 3px;
+  }
+}
+
+/* Accessible Skip Link (Modern Web Guidance pattern) */
+.skip-link:where(:not(:focus-within, :focus, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:is(:focus, :focus-visible, :active) {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  background-color: #0B1B3F;
+  color: #FFFFFF;
+  border: 2px solid #D4AF37;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(11, 27, 63, 0.25);
+}
+
+/* Custom Range Slider Styling */
+input[type='range'].af-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #E2E8F0;
+  cursor: pointer;
+}
+
+input[type='range'].af-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0B1B3F;
+  border: 3px solid #D4AF37;
+  box-shadow: 0 2px 8px rgba(11, 27, 63, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].af-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #132A5C;
+}
+
+input[type='range'].af-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0B1B3F;
+  border: 3px solid #D4AF37;
+  box-shadow: 0 2px 8px rgba(11, 27, 63, 0.25);
+  cursor: pointer;
+}
+
+/* Subtle Skeleton Shimmer */
+@keyframes afShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.af-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #E2E8F0 0%,
+    #F8FAFC 50%,
+    #E2E8F0 100%
+  );
+  background-size: 200% 100%;
+  animation: afShimmer 1.6s ease-in-out infinite;
+}
+
+/* Responsive Data Table Container Query Support */
+.af-table-region {
+  container-type: inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+/* TextType Hero Typing Animation */
+@keyframes afCursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes afTypeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.af-text-type {
+  min-inline-size: 0;
+}
+
+.af-text-type-cursor {
+  display: inline-block;
+  margin-inline-start: 0.04em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.af-text-type-cursor--underscore {
+  transform: translateY(0.06em);
+}
+
+.af-text-type-cursor--glide {
+  transition: transform 90ms ease-out, opacity 120ms ease-out;
+}
+
+.af-text-type-cursor--blink {
+  animation-name: afCursorBlink;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+.af-type-fade-char {
+  display: inline-block;
+  animation: afTypeFadeIn 160ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-text-type-cursor--blink {
+    animation: none !important;
+    opacity: 1;
+  }
+  .af-type-fade-char {
+    animation: none !important;
+  }
+}
+
+/* Reusable Champagne-Gold Border Beam Animation */
+@keyframes afBorderBeamSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.af-border-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  padding: var(--bb-border-width, 1.5px);
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.72;
+  transition: opacity 280ms ease;
+  -webkit-mask:
+    linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  mask-composite: exclude;
+}
+
+.af-border-beam-card:hover .af-border-beam,
+.af-border-beam-card:focus-within .af-border-beam {
+  opacity: 1;
+}
+
+.af-border-beam__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(220%, 34rem);
+  aspect-ratio: 1 / 1;
+  background: var(--bb-gradient);
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: center;
+  animation: afBorderBeamSpin var(--bb-duration, 8s) linear var(--bb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.af-border-beam--reverse .af-border-beam__spinner {
+  animation-direction: reverse;
+}
+
+/* Softer beam intensity and slower pace on smaller screens for battery & GPU comfort */
+@media (max-width: 639px) {
+  .af-border-beam {
+    opacity: 0.55;
+  }
+  .af-border-beam__spinner {
+    animation-duration: calc(var(--bb-duration, 8s) * 1.25);
+  }
+}
+
+/* Respect reduced motion: replace moving beam with delicate static gold edge */
+@media (prefers-reduced-motion: reduce) {
+  .af-border-beam {
+    opacity: 0.45;
+  }
+  .af-border-beam__spinner {
+    animation: none !important;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.35), rgba(243, 227, 172, 0.5), rgba(212, 175, 55, 0.25));
+    transform: translate(-50%, -50%) !important;
+    will-change: auto;
+  }
+}

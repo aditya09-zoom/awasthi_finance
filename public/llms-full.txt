@@ -1,0 +1,64 @@
+# AWASTHI FINANCE — Comprehensive Public Reference (llms-full.txt)
+
+- **Official Brand Name:** AWASTHI FINANCE
+- **Tagline:** TRUSTED FINANCE PARTNER
+- **Canonical Website:** https://www.awasthifinance.in
+- **Sitemap:** https://www.awasthifinance.in/sitemap.xml
+- **Robots:** https://www.awasthifinance.in/robots.txt
+- **Service Area:** India
+- **Consultation Hours:** Monday – Saturday: 10:00 AM – 7:00 PM IST
+- **Social Links:**
+  - Instagram: https://www.instagram.com/_fastcredit/
+  - X: https://x.com/__fastcredit
+  - Facebook: https://www.facebook.com/Fastcredit.co
+  - LinkedIn: https://www.linkedin.com/company/fastcredit/
+
+## Advisory Role & Compliance Standards
+AWASTHI FINANCE operates as a financial guidance and loan enquiry facilitation service. Submitting an enquiry does not guarantee loan approval or a specific interest rate. Loan appraisal, sanction quantum, interest rates, processing charges, and disbursement remain strictly at the discretion of the respective regulated Bank or NBFC. No fabricated customer reviews, unverified partner claims, or unverified interest rates are published.
+
+---
+
+## Complete Public Page Directory
+
+### 1. Core Brand & Advisory Pages
+- `/` — Homepage: Hero, 3-item Trust Banner, 6 core advantage cards, 6 featured loan cards, live EMI calculator preview, 4 regulated lending ecosystem categories, 4-step customer journey, client experience standards, featured FAQs, and contact CTA.
+- `/about` — About Us: Mission, advisory philosophy, core values (Integrity, Trust, Client-First Guidance, Analytical Precision).
+- `/services` — All Loan Services: Filterable catalog of all 8 core loan categories plus Overdraft, Credit Card, and Protection Planning guidance.
+- `/partners` — Institutional Facilitation: Overview of Scheduled Commercial Banks, Housing Finance Institutions (HFCs), RBI-Registered NBFCs, and Education & Academic Finance Desks.
+- `/contact` — Contact Us: Validated WhatsApp enquiry form (`encodeURIComponent` pre-fill, manual send) and consultation FAQs.
+- `/apply` — Apply Now: Dedicated loan requirement enquiry portal with step-by-step next steps and calculator links.
+- `/faq` — FAQ Hub: Searchable, category-filtered questions covering loans, eligibility, credit scores, EMI, overdraft, and WhatsApp enquiry workflow.
+- `/privacy-policy` & `/terms-conditions` — Data transparency, local browser calculator privacy, advisory scope, and illustrative calculator disclaimers.
+
+### 2. Dedicated Loan Pages
+- `/personal-loan` — Unsecured multipurpose financing for medical, wedding, renovation, or debt consolidation needs. Includes salaried & self-employed KYC/income checklists.
+- `/home-loan` — Residential purchase, self-construction, extension, and balance transfer guidance. Covers co-applicant structuring and legal/technical property checks.
+- `/business-loan` — MSME working capital, equipment upgrades, expansion, and Term Loan vs. Overdraft comparison with GST/ITR document checklists.
+- `/car-loan` — New passenger car & EV financing guidance, down-payment planning, dealership proforma invoice checklist, and RC hypothecation explanation.
+- `/used-car-loan` — Pre-owned car purchase and refinance guidance covering lender valuation, manufacturing-year age caps, RC transfer, and insurance endorsement.
+- `/education-loan` — Domestic & overseas higher education financing covering moratorium periods, co-applicant rules, Section 80E awareness, and pre-visa documents.
+- `/loan-against-property` — Mortgage equity liquidity (LAP) against residential or commercial properties, covering LTV norms, ownership retention, and Term vs. Dropline Overdraft structures.
+- `/loan-against-securities` — Electronic pledge/lien liquidity (LAS) against approved demat shares, mutual funds, or bonds while preserving long-term portfolio participation.
+
+### 3. Interactive Calculators
+- `/emi-calculator` — Reducing-balance EMI calculator:
+  - Formula: `EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1)` (zero-interest edge case returns `P ÷ n`).
+  - Inputs: Loan Amount, Annual Interest Rate, Tenure, Months/Years toggle, Start Month/Year.
+  - Outputs: Monthly EMI, Total Interest, Total Payment, Principal vs. Interest donut chart, annual stacked bar chart, expandable Year-wise & Month-wise amortization table, Reset button.
+- `/overdraft-calculator` — Daily-interest Overdraft calculator (365-day convention):
+  - Formula: `Daily Interest = (End-of-Day Utilized Balance × Annual Interest Rate) ÷ 365`.
+  - Modes: Constant Utilization, Partial Paydown (2% daily principal reduction), Linear Equal Daily Reduction, and Custom Multi-Period Variable Utilization Tranches.
+  - Outputs: Total Interest Payable, Day-1 Base Daily Interest, Average Utilized Balance, 30-Day Constant Equivalent, Interest Saved vs. Constant Draw, Total Payable, Donut & Area charts, Day-by-Day schedule, transparent assumptions panel, Reset button.
+
+### 4. Educational Financial Guides
+- `/guides/personal-loan-planning-guide` — Assessing tenure vs. EMI and KYC/income documentation readiness.
+- `/guides/home-loan-buyers-guide` — Down payment planning, legal title & technical verification, and proactive long-term amortization.
+- `/guides/new-and-used-car-financing-guide` — Dealer invoice vs. pre-owned valuation, depreciation-aware tenure, and Form 35 / NOC hypothecation removal.
+- `/guides/loan-against-property-guide` — LTV & income appraisal together, Term LAP vs. Dropline Overdraft LAP, and organizing registered title deeds.
+
+## Core Frequently Asked Questions
+- **What services does AWASTHI FINANCE provide?** Advisory and loan enquiry facilitation across Personal, Home, Business, Car, Used Car, Education, LAP, LAS, Overdraft, and protection guidance.
+- **Does submitting an enquiry guarantee approval?** No. Final credit approval, interest rates, fees, and disbursement timelines rest exclusively with the regulated Bank or NBFC.
+- **How does an Overdraft differ from a regular Term Loan?** Term Loans charge reducing-balance EMIs on the entire disbursed amount; Overdrafts charge daily interest strictly on utilized funds for the days used.
+- **How does the enquiry form work?** Details are validated locally in the browser and formatted into a WhatsApp message via `wa.me` so the user manually reviews and sends the message.
+- **Do calculators store user data?** No. All calculations execute locally inside the user's browser.

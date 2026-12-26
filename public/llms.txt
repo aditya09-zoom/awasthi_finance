@@ -1,0 +1,36 @@
+# AWASTHI FINANCE
+
+> Tagline: TRUSTED FINANCE PARTNER
+> Website: https://www.awasthifinance.in
+> Category: Financial Guidance & Loan Enquiry Facilitation (India)
+
+AWASTHI FINANCE helps individuals, families, salaried professionals, and business owners understand loan options, model repayment schedules with accurate calculators, and prepare documentation before approaching regulated banks or NBFCs.
+
+AWASTHI FINANCE does **not** independently sanction loans, publish unverified interest rates, display unverified bank partnerships, fabricate customer testimonials, or guarantee loan approval.
+
+## Core Loan Services
+- [All Loan Services](https://www.awasthifinance.in/services): Complete catalog across retail, vehicle, academic, and commercial credit categories.
+- [Personal Loan](https://www.awasthifinance.in/personal-loan): Unsecured multipurpose financing guidance & checklists.
+- [Home Loan](https://www.awasthifinance.in/home-loan): Residential purchase, construction, renovation, and balance transfer guidance.
+- [Business Loan](https://www.awasthifinance.in/business-loan): Working capital, equipment financing, MSME term loans & overdraft options.
+- [Car Loan](https://www.awasthifinance.in/car-loan): New passenger car & EV financing guidance.
+- [Used Car Loan](https://www.awasthifinance.in/used-car-loan): Pre-owned vehicle valuation, age caps, and RC transfer checklists.
+- [Education Loan](https://www.awasthifinance.in/education-loan): Domestic & overseas higher-studies financing & moratorium guidance.
+- [Loan Against Property](https://www.awasthifinance.in/loan-against-property): Residential & commercial real-estate equity financing (LAP).
+- [Loan Against Securities](https://www.awasthifinance.in/loan-against-securities): Liquidity against approved demat shares, mutual funds, or bonds (LAS).
+
+## Interactive Financial Calculators
+- [Loan EMI Calculator](https://www.awasthifinance.in/emi-calculator): Reducing-balance formula `EMI = P * r * (1+r)^n / ((1+r)^n - 1)` with Months/Years toggle, 0% interest handling, interactive charts, and year/month amortization schedule.
+- [Overdraft Interest Calculator](https://www.awasthifinance.in/overdraft-calculator): 365-day daily-interest formula `Daily Interest = (Utilized Balance * Annual Rate) / 365` supporting constant draws, 2% daily paydown, equal daily reduction, and variable multi-period tranches.
+
+## Key Information & Resources
+- [About Us](https://www.awasthifinance.in/about): Mission, values, and advisory philosophy.
+- [Bank & Financial Institution Facilitation](https://www.awasthifinance.in/partners): Regulated lending categories (Scheduled Banks, HFCs, RBI-registered NBFCs, Education desks).
+- [Financial Guides](https://www.awasthifinance.in/guides): Educational articles covering Personal, Home, Car/Used Car, and LAP borrowing.
+- [FAQ](https://www.awasthifinance.in/faq): Categorized answers on loans, credit scores, EMI vs Overdraft, and documentation.
+- [Apply Now](https://www.awasthifinance.in/apply): Validated enquiry portal redirecting to WhatsApp (`wa.me`) with pre-filled details for manual send.
+- [Contact Us](https://www.awasthifinance.in/contact): Consultation enquiry desk & hours (Mon–Sat: 10:00 AM – 7:00 PM IST).
+- [Privacy Policy](https://www.awasthifinance.in/privacy-policy) | [Terms & Conditions](https://www.awasthifinance.in/terms-conditions)
+
+## Content Accuracy Note
+Final loan eligibility, sanctioned amount, interest rates, fees, and disbursement timelines are decided strictly by the respective regulated Bank or NBFC. Calculator figures are illustrative planning estimates based on user-supplied inputs.
