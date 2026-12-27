@@ -1,6 +1,7 @@
 import { buildPageMetadata } from '@/lib/seo/metadata';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
+import { FAQPreviewSection } from '@/components/home/HomeBottomSections';
 
 export const metadata = buildPageMetadata('/terms-conditions');
 
@@ -34,37 +35,25 @@ const TERMS = [
 export default function TermsConditionsPage() {
   return (
     <div>
-      <section className="bg-navy text-white py-14 sm:py-16 text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/20 text-gold-light border border-gold/40">
-            Legal &amp; Compliance
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold">
-            <span className="block text-white">Terms &amp; Conditions</span>
-            <TextType
-              text={HERO_TYPING_PHRASES.termsConditions}
-              typingSpeed={75}
-              pauseDuration={1500}
-              deletingSpeed={50}
-              deleteMode="backspace"
-              typeEffect="none"
-              mistakes={0}
-              cursorStyle="underscore"
-              cursorGlide
-              showCursor
-              cursorColor="#D4AF37"
-              prefixColor="currentColor"
-              cursorBlinkDuration={0.5}
-              cursorCharacter="_"
-              prefix=""
-              className="block text-gold text-lg sm:text-xl font-bold mt-2 leading-snug"
-            />
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300">
-            Important disclosures governing financial calculators and loan facilitation services.
-          </p>
-        </div>
-      </section>
+      <PageHeroShell
+        ariaLabel="Terms and Conditions Hero"
+        badge="Legal & Compliance"
+        title="Terms & Conditions"
+        typingPhrases={HERO_TYPING_PHRASES.termsConditions}
+        description="Important disclosures governing financial calculators and loan facilitation services."
+        media={{
+          src: '/images/heroes/terms-hero.webp',
+          alt: 'Brushed gold balance scale in equilibrium beside navy leather folio and brass seal on dark marble',
+          caption: 'Advisory Disclosures',
+          tag: 'Compliance',
+          iconName: 'Landmark',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+        compact
+      />
 
       <section className="py-14 sm:py-16 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,6 +71,8 @@ export default function TermsConditionsPage() {
           </div>
         </div>
       </section>
+
+      <FAQPreviewSection />
     </div>
   );
 }

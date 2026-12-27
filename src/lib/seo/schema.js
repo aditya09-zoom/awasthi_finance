@@ -177,3 +177,27 @@ export function buildArticleSchema({ guide }) {
     inLanguage: 'en-IN',
   };
 }
+
+export function buildBlogArticleSchema({ post }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    image: post.coverImage ? [`${SITE_URL}${post.coverImage}`] : undefined,
+    datePublished: post.publishedDate,
+    dateModified: post.updatedDate || post.publishedDate,
+    author: post.author
+      ? { '@type': 'Person', name: post.author }
+      : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': buildAbsoluteUrl(`/blog/${post.slug}`),
+    },
+    articleSection: post.section,
+    inLanguage: 'en-IN',
+  };
+}

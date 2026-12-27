@@ -14,9 +14,9 @@ import Reveal from '@/components/common/Reveal';
 import BorderBeamCard from '@/components/common/BorderBeamCard';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
-import { ContactCTASection } from '@/components/home/HomeBottomSections';
+import { ContactCTASection, FAQPreviewSection } from '@/components/home/HomeBottomSections';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { buildWebPageSchema } from '@/lib/seo/schema';
 import { buildSimpleBreadcrumbs } from '@/lib/seo/breadcrumbs';
@@ -62,72 +62,36 @@ export default function AboutPage() {
           pageType: 'AboutPage',
         })}
       />
-      {/* Hero */}
-      <section className="relative bg-navy text-white pt-14 pb-24 sm:pt-16 sm:pb-28 overflow-hidden">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <Breadcrumbs items={breadcrumbs} light className="mb-5 justify-center lg:justify-start" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/30">
-                About AWASTHI FINANCE
-              </span>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-                <span className="block text-white">Structured Financial Guidance Built on</span>
-                <TextType
-                  text={HERO_TYPING_PHRASES.about}
-                  typingSpeed={75}
-                  pauseDuration={1500}
-                  deletingSpeed={50}
-                  deleteMode="backspace"
-                  typeEffect="none"
-                  mistakes={0}
-                  cursorStyle="underscore"
-                  cursorGlide
-                  showCursor
-                  cursorColor="#D4AF37"
-                  prefixColor="currentColor"
-                  cursorBlinkDuration={0.5}
-                  cursorCharacter="_"
-                  prefix=""
-                  className="block text-gold mt-1"
-                />
-              </h1>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                AWASTHI FINANCE serves individuals, salaried professionals, families, and growing business enterprises by simplifying how borrowers evaluate loan categories, model repayment commitments, and organize complete financial documentation.
-              </p>
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                <Button href="/services" variant="gold" size="lg">
-                  <span>Explore Our Services</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Button>
-                <Button href="/contact" variant="outlineLight" size="lg">
-                  <span>Connect With Us</span>
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden border-2 border-gold/40 shadow-2xl">
-                <ImageSkeleton
-                  src="/images/services/about-advisory.webp"
-                  alt="AWASTHI FINANCE core pillars of trust, transparency, and structured financial guidance"
-                  width={1200}
-                  height={750}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  wrapperClassName="aspect-[16/10]"
-                />
-              </div>
-            </div>
-          </div>
+      {/* Hero Matching Homepage Design & Layout */}
+      <PageHeroShell
+        ariaLabel="About AWASTHI FINANCE Hero"
+        breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
+        badge="About AWASTHI FINANCE"
+        title="Structured Financial Guidance Built on"
+        typingPhrases={HERO_TYPING_PHRASES.about}
+        description="AWASTHI FINANCE serves individuals, salaried professionals, families, and growing business enterprises by simplifying how borrowers evaluate loan categories, model repayment commitments, and organize complete financial documentation."
+        media={{
+          src: '/images/services/about-advisory.webp',
+          alt: 'AWASTHI FINANCE core pillars of trust, transparency, and structured financial guidance',
+          caption: 'Clarity & Trust First',
+          tag: 'About Us',
+          iconName: 'ShieldCheck',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#FFFFFF"
+      >
+        <div className="flex flex-wrap items-center gap-3.5">
+          <Button href="/services" variant="gold" size="lg">
+            <span>Explore Our Services</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Button>
+          <Button href="/contact" variant="outlineLight" size="lg">
+            <span>Connect With Us</span>
+          </Button>
         </div>
-
-        <div className="absolute bottom-0 inset-x-0 leading-none pointer-events-none" aria-hidden="true">
-          <svg viewBox="0 0 1440 84" fill="none" className="w-full h-12 sm:h-16" preserveAspectRatio="none">
-            <path d="M0 32C280 88 560 84 840 44C1080 10 1280 8 1440 36V84H0V32Z" fill="#FFFFFF" />
-          </svg>
-        </div>
-      </section>
+      </PageHeroShell>
 
       {/* Mission & Story */}
       <section className="py-16 sm:py-20 bg-white">
@@ -206,6 +170,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <FAQPreviewSection />
       <ContactCTASection />
     </div>
   );

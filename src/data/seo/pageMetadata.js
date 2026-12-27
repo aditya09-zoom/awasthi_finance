@@ -130,13 +130,13 @@ export const PAGE_METADATA = {
     priority: 0.75,
     changeFrequency: 'monthly',
   },
-  '/guides': {
-    title: 'Financial Insights & Loan Planning Guides',
+  '/blog': {
+    title: 'Insights & Financial Knowledge | AWASTHI FINANCE Blog',
     description:
-      'Read practical, objective guides covering Personal Loans, Home Loan buyer readiness, New vs Used Car financing, and Loan Against Property LTV rules.',
-    ogImage: '/images/advantages/transparent-communication.webp',
-    ogImageAlt: 'Financial planning guides and documentation checklist insights',
-    priority: 0.8,
+      'Explore practical financial tips, loan eligibility articles, credit-score strategies, documentation checklists, and repayment planning insights from AWASTHI FINANCE.',
+    ogImage: '/images/heroes/guides-library.webp',
+    ogImageAlt: 'AWASTHI FINANCE Blog — Insights and Financial Knowledge',
+    priority: 0.85,
     changeFrequency: 'weekly',
   },
   '/faq': {

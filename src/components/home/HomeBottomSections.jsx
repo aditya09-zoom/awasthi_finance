@@ -274,22 +274,26 @@ export function TestimonialsSection() {
   );
 }
 
-/* 6I. Homepage FAQ Preview */
-export function FAQPreviewSection() {
-  const featuredFaqs = ALL_FAQS.filter((f) => f.featuredOnHome);
+/* 6I. Homepage & Sitewide FAQ Preview */
+export function FAQPreviewSection({
+  badge = 'Common Questions',
+  title = 'Frequently Asked Questions',
+  subtitle = 'Straightforward answers about our loan guidance services, documentation readiness, and calculators.',
+  items = null,
+} = {}) {
+  const faqItems =
+    items && items.length > 0
+      ? items
+      : ALL_FAQS.filter((f) => f.featuredOnHome);
 
   return (
     <section className="py-16 sm:py-20 bg-surface border-t border-slate-200/70">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeading
-            badge="Common Questions"
-            title="Frequently Asked Questions"
-            subtitle="Straightforward answers about our loan guidance services, documentation readiness, and calculators."
-          />
+          <SectionHeading badge={badge} title={title} subtitle={subtitle} />
         </Reveal>
 
-        <FAQAccordion items={featuredFaqs} />
+        <FAQAccordion items={faqItems} />
 
         <div className="mt-10 text-center">
           <Button href="/faq" variant="navy" size="md">

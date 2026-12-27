@@ -97,8 +97,7 @@ export const MAIN_NAV_LINKS = [
     hasCalculatorDropdown: true,
   },
   { label: 'Partners', href: '/partners' },
-  { label: 'Guides', href: '/guides' },
-  { label: 'FAQ', href: '/faq' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 export const FOOTER_LINKS = {
@@ -107,7 +106,7 @@ export const FOOTER_LINKS = {
     { label: 'About Us', href: '/about' },
     { label: 'All Loan Services', href: '/services' },
     { label: 'Financial Partners', href: '/partners' },
-    { label: 'Financial Guides', href: '/guides' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Frequently Asked Questions', href: '/faq' },
     { label: 'Apply Now', href: '/apply' },
     { label: 'Contact Us', href: '/contact' },

@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { Layers, ArrowRight } from 'lucide-react';
 import EMICalculator from '@/components/calculators/EMICalculator';
-import ImageSkeleton from '@/components/common/ImageSkeleton';
 import SectionHeading from '@/components/common/SectionHeading';
 import Button from '@/components/common/Button';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import RelatedPages from '@/components/seo/RelatedPages';
 import RelatedArticles from '@/components/seo/RelatedArticles';
 import JsonLd from '@/components/seo/JsonLd';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
-import { ContactCTASection } from '@/components/home/HomeBottomSections';
+import { ContactCTASection, FAQPreviewSection } from '@/components/home/HomeBottomSections';
+import { ALL_FAQS } from '@/data/faq';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { buildWebAppCalculatorSchema } from '@/lib/seo/schema';
 import { buildSimpleBreadcrumbs } from '@/lib/seo/breadcrumbs';
@@ -30,73 +30,35 @@ export default function EMICalculatorPage() {
           image: '/images/services/emi-calculator.webp',
         })}
       />
-      {/* Header Banner */}
-      <section className="relative bg-navy text-white pt-12 pb-20 sm:pt-16 sm:pb-24 overflow-hidden">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <Breadcrumbs items={breadcrumbs} light className="mb-5 justify-center lg:justify-start" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/30">
-                Reducing-Balance Repayment Planner
-              </span>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-                <span className="block text-white">Loan EMI Calculator</span>
-                <TextType
-                  text={HERO_TYPING_PHRASES.emiCalculator}
-                  typingSpeed={75}
-                  pauseDuration={1500}
-                  deletingSpeed={50}
-                  deleteMode="backspace"
-                  typeEffect="none"
-                  mistakes={0}
-                  cursorStyle="underscore"
-                  cursorGlide
-                  showCursor
-                  cursorColor="#D4AF37"
-                  prefixColor="currentColor"
-                  cursorBlinkDuration={0.5}
-                  cursorCharacter="_"
-                  prefix=""
-                  className="block text-gold text-xl sm:text-2xl lg:text-3xl font-bold mt-2 leading-snug"
-                />
-              </h1>
-              <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Estimate your Equated Monthly Installment (EMI), total interest payable, and complete year-wise &amp; month-wise repayment schedule across Personal, Home, Car, Education, Business, and Property loans.
-              </p>
-              <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <Link
-                  href="/overdraft-calculator"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gold hover:text-gold-light"
-                >
-                  <Layers className="w-4 h-4" aria-hidden="true" />
-                  <span>Need flexible daily credit instead? Switch to Overdraft Calculator</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 hidden lg:block">
-              <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-xl">
-                <ImageSkeleton
-                  src="/images/services/emi-calculator.webp"
-                  alt="3D EMI donut chart and repayment slider financial planning illustration"
-                  width={1200}
-                  height={750}
-                  priority
-                  sizes="33vw"
-                  wrapperClassName="aspect-[16/10]"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute bottom-0 inset-x-0 leading-none pointer-events-none" aria-hidden="true">
-          <svg viewBox="0 0 1440 72" fill="none" className="w-full h-10 sm:h-14" preserveAspectRatio="none">
-            <path d="M0 24C320 74 640 72 960 36C1180 12 1340 12 1440 28V72H0V24Z" fill="#F8FAFC" />
-          </svg>
-        </div>
-      </section>
+      {/* Header Banner Matching Homepage Design & Layout */}
+      <PageHeroShell
+        ariaLabel="Loan EMI Calculator Hero"
+        breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
+        badge="Reducing-Balance Repayment Planner"
+        title="Loan EMI Calculator"
+        typingPhrases={HERO_TYPING_PHRASES.emiCalculator}
+        description="Estimate your Equated Monthly Installment (EMI), total interest payable, and complete year-wise & month-wise repayment schedule across Personal, Home, Car, Education, Business, and Property loans."
+        media={{
+          src: '/images/services/emi-calculator.webp',
+          alt: '3D EMI donut chart and repayment slider financial planning illustration',
+          caption: 'Reducing-Balance Planner',
+          tag: 'Live Tool',
+          iconName: 'Calculator',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+      >
+        <Link
+          href="/overdraft-calculator"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-gold hover:text-gold-light"
+        >
+          <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Need flexible daily credit instead? Switch to Overdraft Calculator</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </Link>
+      </PageHeroShell>
 
       {/* Interactive Calculator */}
       <section className="py-12 sm:py-16 bg-surface">
@@ -146,6 +108,14 @@ export default function EMICalculatorPage() {
       <RelatedArticles
         title="Guides on Managing Loan Tenure & EMIs"
         guides={getRelatedGuides('/emi-calculator')}
+      />
+      <FAQPreviewSection
+        badge="Calculator FAQs"
+        title="Frequently Asked Questions About EMIs & Loans"
+        subtitle="Answers covering reducing-balance EMI formulas, zero-interest calculations, and loan planning."
+        items={ALL_FAQS.filter(
+          (f) => f.category === 'Calculators' || f.featuredOnHome
+        ).slice(0, 5)}
       />
       <ContactCTASection />
     </div>

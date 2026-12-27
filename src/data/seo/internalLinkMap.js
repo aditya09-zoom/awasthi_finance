@@ -10,7 +10,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/education-loan', title: 'Education Loan', desc: 'Compare dedicated academic financing for studies in India or abroad.' },
       { href: '/apply', title: 'Apply Now', desc: 'Prepare your Personal Loan enquiry and checklist via WhatsApp.' },
     ],
-    relatedGuides: ['/guides/personal-loan-planning-guide', '/guides/home-loan-buyers-guide'],
+    relatedGuides: ['/blog/personal-loan-eligibility', '/blog/personal-loan-required-documents'],
   },
   '/home-loan': {
     relatedPages: [
@@ -19,7 +19,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/partners', title: 'Institutional Lending Channels', desc: 'See how Housing Finance Companies & Banks evaluate applications.' },
       { href: '/apply', title: 'Apply Now', desc: 'Start your structured Home Loan consultation enquiry.' },
     ],
-    relatedGuides: ['/guides/home-loan-buyers-guide', '/guides/loan-against-property-guide'],
+    relatedGuides: ['/blog/home-loan-eligibility-documents-process', '/blog/loan-against-property-guide'],
   },
   '/business-loan': {
     relatedPages: [
@@ -28,7 +28,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/loan-against-securities', title: 'Loan Against Securities', desc: 'Bridge short-term cash cycles without liquidating holdings.' },
       { href: '/emi-calculator', title: 'Loan EMI Calculator', desc: 'Model fixed monthly installments for term business loans.' },
     ],
-    relatedGuides: ['/guides/loan-against-property-guide', '/guides/personal-loan-planning-guide'],
+    relatedGuides: ['/blog/business-loan-types-benefits-eligibility', '/blog/loan-against-property-guide'],
   },
   '/car-loan': {
     relatedPages: [
@@ -37,7 +37,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/services', title: 'All Loan Services', desc: 'Browse all retail, vehicle, and asset-backed credit categories.' },
       { href: '/apply', title: 'Apply Now', desc: 'Initiate your new car financing enquiry via WhatsApp.' },
     ],
-    relatedGuides: ['/guides/new-and-used-car-financing-guide'],
+    relatedGuides: ['/blog/car-loan-vs-used-car-loan'],
   },
   '/used-car-loan': {
     relatedPages: [
@@ -46,7 +46,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/services', title: 'All Loan Services', desc: 'Explore personal, housing, vehicle, and business loans.' },
       { href: '/apply', title: 'Apply Now', desc: 'Prepare your Used Car Loan valuation enquiry.' },
     ],
-    relatedGuides: ['/guides/new-and-used-car-financing-guide'],
+    relatedGuides: ['/blog/car-loan-vs-used-car-loan'],
   },
   '/education-loan': {
     relatedPages: [
@@ -55,7 +55,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/faq', title: 'Frequently Asked Questions', desc: 'Review common academic financing & moratorium clarifications.' },
       { href: '/apply', title: 'Apply Now', desc: 'Start your Education Loan documentation consultation.' },
     ],
-    relatedGuides: ['/guides/personal-loan-planning-guide'],
+    relatedGuides: ['/blog/education-loan-complete-guide'],
   },
   '/loan-against-property': {
     relatedPages: [
@@ -64,7 +64,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/home-loan', title: 'Home Loan', desc: 'Looking to purchase a new home instead? View housing finance.' },
       { href: '/business-loan', title: 'Business Loan', desc: 'Compare unsecured MSME capital against property-backed credit.' },
     ],
-    relatedGuides: ['/guides/loan-against-property-guide', '/guides/home-loan-buyers-guide'],
+    relatedGuides: ['/blog/loan-against-property-guide', '/blog/home-loan-eligibility-documents-process'],
   },
   '/loan-against-securities': {
     relatedPages: [
@@ -73,7 +73,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/partners', title: 'Institutional Lending Channels', desc: 'Understand how Banks & NBFCs manage demat pledge margins.' },
       { href: '/apply', title: 'Apply Now', desc: 'Share your LAS liquidity requirement via WhatsApp.' },
     ],
-    relatedGuides: ['/guides/loan-against-property-guide'],
+    relatedGuides: ['/blog/loan-against-property-guide'],
   },
   '/emi-calculator': {
     relatedPages: [
@@ -82,7 +82,7 @@ export const INTERNAL_LINK_MAP = {
       { href: '/personal-loan', title: 'Personal Loan', desc: 'Explore unsecured personal credit checklists.' },
       { href: '/car-loan', title: 'Car Loan', desc: 'Check new vehicle financing & hypothecation details.' },
     ],
-    relatedGuides: ['/guides/personal-loan-planning-guide', '/guides/home-loan-buyers-guide'],
+    relatedGuides: ['/blog/personal-loan-eligibility', '/blog/home-loan-eligibility-documents-process'],
   },
   '/overdraft-calculator': {
     relatedPages: [
@@ -91,6 +91,6 @@ export const INTERNAL_LINK_MAP = {
       { href: '/loan-against-securities', title: 'Loan Against Securities', desc: 'Explore renewable overdraft lines backed by investments.' },
       { href: '/loan-against-property', title: 'Loan Against Property', desc: 'See how dropline overdraft works against property equity.' },
     ],
-    relatedGuides: ['/guides/loan-against-property-guide'],
+    relatedGuides: ['/blog/loan-against-property-guide'],
   },
 };

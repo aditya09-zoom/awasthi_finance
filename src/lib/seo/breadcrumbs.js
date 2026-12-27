@@ -18,6 +18,14 @@ export function buildGuideBreadcrumbs(guide) {
   ];
 }
 
+export function buildBlogBreadcrumbs(post) {
+  return [
+    { label: 'Home', href: '/' },
+    { label: 'Blog', href: '/blog' },
+    { label: post.title, href: `/blog/${post.slug}` },
+  ];
+}
+
 export function buildSimpleBreadcrumbs(label, href) {
   return [
     { label: 'Home', href: '/' },

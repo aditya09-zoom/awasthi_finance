@@ -8,7 +8,7 @@ import BorderBeamCard from '@/components/common/BorderBeamCard';
 import FAQAccordion from '@/components/common/FAQAccordion';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 import { COMPLEMENTARY_SERVICES } from '@/data/services';
 import { ALL_FAQS } from '@/data/faq';
@@ -37,45 +37,26 @@ export default function ServicesPage() {
           buildFAQSchema(ALL_FAQS.slice(0, 6)),
         ]}
       />
-      {/* Hero */}
-      <section className="relative bg-navy text-white pt-14 pb-24 sm:pt-16 sm:pb-28 text-center overflow-hidden">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
-          <Breadcrumbs items={breadcrumbs} light className="justify-center mb-2" />
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/30">
-            Complete Service Directory
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            <span className="block text-white">Comprehensive Financial &amp; Loan Solutions</span>
-            <TextType
-              text={HERO_TYPING_PHRASES.services}
-              typingSpeed={75}
-              pauseDuration={1500}
-              deletingSpeed={50}
-              deleteMode="backspace"
-              typeEffect="none"
-              mistakes={0}
-              cursorStyle="underscore"
-              cursorGlide
-              showCursor
-              cursorColor="#D4AF37"
-              prefixColor="currentColor"
-              cursorBlinkDuration={0.5}
-              cursorCharacter="_"
-              prefix=""
-              className="block text-gold text-xl sm:text-2xl lg:text-3xl font-bold mt-2.5 leading-snug"
-            />
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Explore dedicated guides, eligibility checklists, required documents, and repayment planning tools across personal, housing, vehicle, academic, and enterprise credit categories.
-          </p>
-        </div>
-
-        <div className="absolute bottom-0 inset-x-0 leading-none pointer-events-none" aria-hidden="true">
-          <svg viewBox="0 0 1440 84" fill="none" className="w-full h-12 sm:h-16" preserveAspectRatio="none">
-            <path d="M0 32C280 88 560 84 840 44C1080 10 1280 8 1440 36V84H0V32Z" fill="#F8FAFC" />
-          </svg>
-        </div>
-      </section>
+      {/* Hero Matching Homepage Design & Layout */}
+      <PageHeroShell
+        ariaLabel="Loan Services Hero"
+        breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
+        badge="Complete Service Directory"
+        title="Comprehensive Financial & Loan Solutions"
+        typingPhrases={HERO_TYPING_PHRASES.services}
+        description="Explore dedicated guides, eligibility checklists, required documents, and repayment planning tools across personal, housing, vehicle, academic, and enterprise credit categories."
+        media={{
+          src: '/images/advantages/multiple-loan-options.webp',
+          alt: 'Grand corporate navy and gold atrium representing diverse loan options under one roof',
+          caption: 'All Loan Categories',
+          tag: '8 Programs',
+          iconName: 'Layers',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+      />
 
       {/* Main Filterable Catalog */}
       <section className="py-16 sm:py-20 bg-surface">

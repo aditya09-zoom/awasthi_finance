@@ -17,7 +17,7 @@ export const FINANCIAL_GUIDES = [
       'Choose an unsecured Personal Loan for well-defined short-to-medium-term expenses without pledging collateral, and pick the shortest tenure whose reducing-balance EMI fits comfortably within monthly disposable income.',
     relatedLoanHref: '/personal-loan',
     relatedLoanLabel: 'Explore Personal Loan',
-    image: '/images/loans/personal-loan.webp',
+    image: '/images/advantages/precision-planning-calculators.webp',
     excerpt:
       'Learn how reducing-balance personal loan EMIs work, what factors regulated lenders review during appraisal, and how to structure a comfortable repayment horizon.',
     sections: [
@@ -47,7 +47,7 @@ export const FINANCIAL_GUIDES = [
       'A Home Loan combines buyer margin contribution with lender financing after independent legal title and technical property checks. Adding an earning co-applicant and modeling periodic part-prepayments can meaningfully improve affordability and reduce total interest.',
     relatedLoanHref: '/home-loan',
     relatedLoanLabel: 'Explore Home Loan',
-    image: '/images/loans/home-loan.webp',
+    image: '/images/heroes/guide-home-loan-hero.webp',
     excerpt:
       'A practical walkthrough of margin-money planning, legal & technical property verification, co-borrower structuring, and evaluating long-term housing finance schedules.',
     sections: [
@@ -77,7 +77,7 @@ export const FINANCIAL_GUIDES = [
       'New car loans are benchmarked against the authorized dealer proforma invoice, whereas pre-owned car loans rely on independent technical valuation and manufacturing-year age caps. Always collect Form 35 / NOC after final closure to clear RC hypothecation.',
     relatedLoanHref: '/car-loan',
     relatedLoanLabel: 'Explore Car Loans',
-    image: '/images/loans/car-loan.webp',
+    image: '/images/heroes/guide-car-financing-hero.webp',
     excerpt:
       'Compare how auto financing works across brand-new showroom vehicles and pre-owned cars, including RC hypothecation, vehicle age norms, and total ownership cost.',
     sections: [
@@ -107,7 +107,7 @@ export const FINANCIAL_GUIDES = [
       'Loan Against Property (LAP) sanction quantum depends on both the lender-assessed Loan-to-Value (LTV) ratio of clear-title real estate and verifiable income repayment capacity—allowing owners to keep occupying the property while raising long-term capital.',
     relatedLoanHref: '/loan-against-property',
     relatedLoanLabel: 'Explore Loan Against Property',
-    image: '/images/loans/loan-against-property.webp',
+    image: '/images/heroes/guide-lap-hero.webp',
     excerpt:
       'Understand how residential and commercial property owners leverage asset equity for business expansion or long-term capital needs while retaining property ownership.',
     sections: [

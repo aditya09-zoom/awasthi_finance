@@ -202,8 +202,7 @@ export default function MobileMenu({ isOpen, onClose }) {
               </div>
 
               <MobileNavLink href="/partners" currentPath={pathname} label="Bank & Financial Partners" />
-              <MobileNavLink href="/guides" currentPath={pathname} label="Financial Guides" />
-              <MobileNavLink href="/faq" currentPath={pathname} label="FAQ" />
+              <MobileNavLink href="/blog" currentPath={pathname} label="Blog" />
               <MobileNavLink href="/contact" currentPath={pathname} label="Contact Us" />
             </nav>
 

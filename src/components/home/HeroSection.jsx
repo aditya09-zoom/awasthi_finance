@@ -16,7 +16,8 @@ import {
   CLIENT_EXPERIENCE_COMMITMENTS,
 } from '@/data/testimonials';
 import TextType from '@/components/common/TextType';
-import SplashCursor from '@/components/common/SplashCursor';
+import HeroSplashLayer from '@/components/common/HeroSplashLayer';
+import HeroCurve from '@/components/common/HeroCurve';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 
 const COMMITMENT_META = [
@@ -150,33 +151,13 @@ export default function HeroSection() {
     <section
       ref={heroRef}
       aria-label="AWASTHI FINANCE Hero"
-      className="relative bg-[#0B1224] text-white border-b border-white/10 overflow-hidden py-16 sm:py-20 lg:py-24"
+      className="relative bg-[#0B1224] text-white overflow-hidden pt-16 pb-28 sm:pt-20 sm:pb-32 lg:pt-24 lg:pb-36"
     >
       {/* Dedicated Hero Background Layer (Ambient Glows + Contained Fluid Cursor) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      >
+      <HeroSplashLayer containerRef={heroRef}>
         <div className="absolute -top-32 right-[18%] w-[26rem] h-[26rem] rounded-full bg-navy-light/55 blur-3xl" />
         <div className="absolute -bottom-28 -left-20 w-[22rem] h-[22rem] rounded-full bg-gold/10 blur-3xl" />
-        <SplashCursor
-          rainbow={false}
-          size={1}
-          force={1}
-          swirl={3}
-          trail={1}
-          clickSplash
-          colorSpeed={1}
-          intensity={1}
-          momentum={1}
-          shading={1}
-          glow={0}
-          quality="high"
-          intro
-          contained
-          containerRef={heroRef}
-        />
-      </div>
+      </HeroSplashLayer>
 
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
@@ -427,6 +408,9 @@ export default function HeroSection() {
           </motion.div>
         </div>
       </div>
+
+      {/* Signature Layered Gold-Accented Curve Into TrustBanner (#FFFFFF) */}
+      <HeroCurve fill="#FFFFFF" size="lg" />
     </section>
   );
 }

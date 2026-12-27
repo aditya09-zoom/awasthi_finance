@@ -6,7 +6,7 @@ import CardGrid from '@/components/common/CardGrid';
 import SectionHeading from '@/components/common/SectionHeading';
 
 export default function RelatedArticles({
-  title = 'Helpful Borrowing Guides',
+  title = 'Helpful Blog Articles',
   subtitle = 'In-depth educational reads supporting smarter repayment and documentation decisions.',
   guides = [],
   className = 'bg-surface border-t border-slate-200/70',
@@ -16,7 +16,7 @@ export default function RelatedArticles({
   return (
     <section className={`py-14 sm:py-16 ${className}`}>
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading badge="Financial Guides" title={title} subtitle={subtitle} />
+        <SectionHeading badge="From Our Blog" title={title} subtitle={subtitle} />
         <CardGrid variant="two">
           {guides.map((guide, idx) => (
             <BorderBeamCard
@@ -55,11 +55,11 @@ export default function RelatedArticles({
                   {guide.excerpt}
                 </p>
                 <Link
-                  href={`/guides/${guide.slug}`}
+                  href={guide.href || `/blog/${guide.slug}`}
                   className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy group-hover:text-gold-dark"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
-                  <span>Read Guide</span>
+                  <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
                 </Link>
               </div>

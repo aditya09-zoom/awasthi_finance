@@ -47,6 +47,11 @@ export const HERO_TYPING_PHRASES = {
     'Objective Repayment Insights',
     'Practical Planning Checklists',
   ],
+  blog: [
+    'Practical Loan Tips & Guides',
+    'Smart Financial Planning Reads',
+    'Borrowing Clarity Simplified',
+  ],
   emiCalculator: [
     'Plan Every Monthly Installment',
     'Compare Tenures With Clarity',

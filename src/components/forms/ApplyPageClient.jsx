@@ -8,7 +8,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import ContactEnquiryForm from '@/components/forms/ContactEnquiryForm';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 
 export default function ApplyPageClient() {
@@ -20,44 +20,25 @@ export default function ApplyPageClient() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative bg-navy text-white pt-14 pb-24 sm:pt-16 sm:pb-28 text-center overflow-hidden">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/30">
-            Guided Loan Enquiry
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            <span className="block text-white">Start Your Loan Enquiry</span>
-            <TextType
-              text={HERO_TYPING_PHRASES.apply}
-              typingSpeed={75}
-              pauseDuration={1500}
-              deletingSpeed={50}
-              deleteMode="backspace"
-              typeEffect="none"
-              mistakes={0}
-              cursorStyle="underscore"
-              cursorGlide
-              showCursor
-              cursorColor="#D4AF37"
-              prefixColor="currentColor"
-              cursorBlinkDuration={0.5}
-              cursorCharacter="_"
-              prefix=""
-              className="block text-gold text-xl sm:text-2xl lg:text-3xl font-bold mt-2.5 leading-snug"
-            />
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Share your requirement below to initiate a transparent, obligation-free consultation and receive your tailored documentation checklist.
-          </p>
-        </div>
-
-        <div className="absolute bottom-0 inset-x-0 leading-none pointer-events-none" aria-hidden="true">
-          <svg viewBox="0 0 1440 84" fill="none" className="w-full h-12 sm:h-16" preserveAspectRatio="none">
-            <path d="M0 32C280 88 560 84 840 44C1080 10 1280 8 1440 36V84H0V32Z" fill="#F8FAFC" />
-          </svg>
-        </div>
-      </section>
+      {/* Hero Matching Homepage Design & Layout */}
+      <PageHeroShell
+        ariaLabel="Start Loan Enquiry Hero"
+        badge="Guided Loan Enquiry"
+        title="Start Your Loan Enquiry"
+        typingPhrases={HERO_TYPING_PHRASES.apply}
+        description="Share your requirement below to initiate a transparent, obligation-free consultation and receive your tailored documentation checklist."
+        media={{
+          src: '/images/heroes/apply-desk.webp',
+          alt: 'Private navy velvet consultation chair with leather planning notebook and gold pen for guided loan enquiries',
+          caption: 'Guided Consultation',
+          tag: 'Step-by-Step',
+          iconName: 'FileCheck2',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+      />
 
       <section className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,6 +1,7 @@
 import { buildPageMetadata } from '@/lib/seo/metadata';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
+import { FAQPreviewSection } from '@/components/home/HomeBottomSections';
 
 export const metadata = buildPageMetadata('/privacy-policy');
 
@@ -34,37 +35,25 @@ const SECTIONS = [
 export default function PrivacyPolicyPage() {
   return (
     <div>
-      <section className="bg-navy text-white py-14 sm:py-16 text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/20 text-gold-light border border-gold/40">
-            Legal &amp; Compliance
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold">
-            <span className="block text-white">Privacy Policy</span>
-            <TextType
-              text={HERO_TYPING_PHRASES.privacyPolicy}
-              typingSpeed={75}
-              pauseDuration={1500}
-              deletingSpeed={50}
-              deleteMode="backspace"
-              typeEffect="none"
-              mistakes={0}
-              cursorStyle="underscore"
-              cursorGlide
-              showCursor
-              cursorColor="#D4AF37"
-              prefixColor="currentColor"
-              cursorBlinkDuration={0.5}
-              cursorCharacter="_"
-              prefix=""
-              className="block text-gold text-lg sm:text-xl font-bold mt-2 leading-snug"
-            />
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300">
-            How AWASTHI FINANCE safeguards transparency and user control across online enquiries.
-          </p>
-        </div>
-      </section>
+      <PageHeroShell
+        ariaLabel="Privacy Policy Hero"
+        badge="Legal & Compliance"
+        title="Privacy Policy"
+        typingPhrases={HERO_TYPING_PHRASES.privacyPolicy}
+        description="How AWASTHI FINANCE safeguards transparency and user control across online enquiries."
+        media={{
+          src: '/images/advantages/trusted-financial-relationships.webp',
+          alt: 'Marble neoclassical vault architecture softly lit in warm gold symbolizing data privacy and trust',
+          caption: 'Privacy Commitment',
+          tag: 'User Control',
+          iconName: 'ShieldCheck',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+        compact
+      />
 
       <section className="py-14 sm:py-16 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,6 +71,8 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
+
+      <FAQPreviewSection />
     </div>
   );
 }

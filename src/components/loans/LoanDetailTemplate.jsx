@@ -18,7 +18,7 @@ import FAQAccordion from '@/components/common/FAQAccordion';
 import Button from '@/components/common/Button';
 import Reveal from '@/components/common/Reveal';
 import IconMapper from '@/components/common/IconMapper';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { LOAN_HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 import { getWhatsAppUrl } from '@/data/contact';
 
@@ -31,10 +31,11 @@ export default function LoanDetailTemplate({ service }) {
 
   return (
     <div>
-      {/* Product Hero with Curved Wave Edge */}
-      <section className="relative bg-navy text-white pt-12 pb-24 sm:pt-16 sm:pb-28 overflow-hidden">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-slate-300 flex items-center gap-2">
+      {/* Product Hero Matching Homepage Design & Layout */}
+      <PageHeroShell
+        ariaLabel={`${service.title} Hero`}
+        breadcrumbs={
+          <nav aria-label="Breadcrumb" className="text-xs text-slate-300 flex flex-wrap items-center gap-2">
             <Link href="/" className="hover:text-gold transition-colors">
               Home
             </Link>
@@ -45,137 +46,89 @@ export default function LoanDetailTemplate({ service }) {
             <span aria-hidden="true">/</span>
             <span className="text-gold font-semibold">{service.title}</span>
           </nav>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold/15 text-gold-light border border-gold/30">
-                <IconMapper name={service.iconName} className="w-4 h-4 text-gold" />
-                <span>{service.badge}</span>
-              </span>
-
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-                <span className="block text-white">{service.title}</span>
-                <TextType
-                  text={
-                    LOAN_HERO_TYPING_PHRASES[service.slug] || [
-                      service.heroTagline,
-                      `Flexible ${service.title} Solutions`,
-                    ]
-                  }
-                  typingSpeed={75}
-                  pauseDuration={1500}
-                  deletingSpeed={50}
-                  deleteMode="backspace"
-                  typeEffect="none"
-                  mistakes={0}
-                  cursorStyle="underscore"
-                  cursorGlide
-                  showCursor
-                  cursorColor="#D4AF37"
-                  prefixColor="currentColor"
-                  cursorBlinkDuration={0.5}
-                  cursorCharacter="_"
-                  prefix=""
-                  className="block text-gold text-xl sm:text-2xl lg:text-3xl font-bold mt-2 leading-snug"
-                />
-              </h1>
-
-              <p className="text-lg sm:text-xl text-gold-light font-medium leading-snug">
-                {service.heroTagline}
-              </p>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                {service.overview}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-xl">
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <p className="text-xs text-gold font-semibold uppercase tracking-wider">
-                    Typical Tenure Structure
-                  </p>
-                  <p className="text-xs sm:text-sm text-white mt-1 leading-snug">
-                    {service.typicalTenureNote}
-                  </p>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <p className="text-xs text-gold font-semibold uppercase tracking-wider">
-                    Facility Security Nature
-                  </p>
-                  <p className="text-xs sm:text-sm text-white mt-1 leading-snug">
-                    {service.securityType}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-3">
-                <Button
-                  href={`/apply?type=${encodeURIComponent(service.title)}`}
-                  variant="gold"
-                  size="lg"
-                >
-                  <span>Apply for {service.title}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Button>
-                <Button
-                  href={getWhatsAppUrl(waProductMessage)}
-                  external
-                  variant="whatsapp"
-                  size="lg"
-                >
-                  <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
-                  <span>Ask on WhatsApp</span>
-                </Button>
-                <Button
-                  href={
-                    service.calculatorType === 'overdraft'
-                      ? '/overdraft-calculator'
-                      : '/emi-calculator'
-                  }
-                  variant="outlineLight"
-                  size="lg"
-                >
-                  <Calculator className="w-4 h-4 text-gold" aria-hidden="true" />
-                  <span>
-                    {service.calculatorType === 'overdraft'
-                      ? 'Overdraft Calculator'
-                      : 'Calculate EMI'}
-                  </span>
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden border-2 border-gold/40 shadow-2xl bg-navy-light">
-                <ImageSkeleton
-                  src={service.image}
-                  alt={service.imageAlt}
-                  width={1200}
-                  height={750}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  wrapperClassName="aspect-[16/10]"
-                />
-              </div>
-            </div>
+        }
+        badge={service.badge}
+        badgeIcon={<IconMapper name={service.iconName} className="w-4 h-4 text-gold" />}
+        title={service.title}
+        typingPhrases={
+          LOAN_HERO_TYPING_PHRASES[service.slug] || [
+            service.heroTagline,
+            `Flexible ${service.title} Solutions`,
+          ]
+        }
+        description={
+          <>
+            <span className="block text-gold-light font-medium mb-2">{service.heroTagline}</span>
+            <span className="block">{service.overview}</span>
+          </>
+        }
+        media={{
+          src: service.image,
+          alt: service.imageAlt,
+          caption: service.title,
+          tag: service.category,
+          iconName: service.iconName,
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+          <div className="p-3.5 rounded-xl bg-white/[0.06] border border-white/15">
+            <p className="text-[11px] text-gold font-semibold uppercase tracking-wider">
+              Typical Tenure Structure
+            </p>
+            <p className="text-xs sm:text-sm text-white mt-1 leading-snug">
+              {service.typicalTenureNote}
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-white/[0.06] border border-white/15">
+            <p className="text-[11px] text-gold font-semibold uppercase tracking-wider">
+              Facility Security Nature
+            </p>
+            <p className="text-xs sm:text-sm text-white mt-1 leading-snug">
+              {service.securityType}
+            </p>
           </div>
         </div>
 
-        {/* Smooth SVG Wave Transition */}
-        <div className="absolute bottom-0 inset-x-0 leading-none pointer-events-none" aria-hidden="true">
-          <svg
-            viewBox="0 0 1440 84"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-12 sm:h-16 lg:h-20 preserve-3d"
-            preserveAspectRatio="none"
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            href={`/apply?type=${encodeURIComponent(service.title)}`}
+            variant="gold"
+            size="lg"
           >
-            <path
-              d="M0 32C280 88 560 84 840 44C1080 10 1280 8 1440 36V84H0V32Z"
-              fill="#F8FAFC"
-            />
-          </svg>
+            <span>Apply for {service.title}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Button>
+          <Button
+            href={getWhatsAppUrl(waProductMessage)}
+            external
+            variant="whatsapp"
+            size="lg"
+          >
+            <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
+            <span>Ask on WhatsApp</span>
+          </Button>
+          <Button
+            href={
+              service.calculatorType === 'overdraft'
+                ? '/overdraft-calculator'
+                : '/emi-calculator'
+            }
+            variant="outlineLight"
+            size="lg"
+          >
+            <Calculator className="w-4 h-4 text-gold" aria-hidden="true" />
+            <span>
+              {service.calculatorType === 'overdraft'
+                ? 'Overdraft Calculator'
+                : 'Calculate EMI'}
+            </span>
+          </Button>
         </div>
-      </section>
+      </PageHeroShell>
 
       {/* Key Highlights & Common Use Cases */}
       <section className="py-16 sm:py-20 bg-surface">

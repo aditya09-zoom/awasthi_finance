@@ -1,11 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calculator, Clock, Sparkles } from 'lucide-react';
-import ImageSkeleton from '@/components/common/ImageSkeleton';
 import Button from '@/components/common/Button';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
-import TextType from '@/components/common/TextType';
+import PageHeroShell from '@/components/common/PageHeroShell';
 import { GUIDE_HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 import { FINANCIAL_GUIDES, getGuideBySlug } from '@/data/guides';
 import { ContactCTASection } from '@/components/home/HomeBottomSections';
@@ -41,77 +40,52 @@ export default async function GuideDetailPage({ params }) {
     <div>
       <JsonLd data={buildArticleSchema({ guide })} />
 
-      <section className="bg-navy text-white py-14 sm:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <Breadcrumbs items={breadcrumbs} light />
-
-          <Link
-            href="/guides"
-            className="inline-flex items-center gap-2 text-xs font-bold text-gold hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to All Financial Guides</span>
-          </Link>
-
+      <PageHeroShell
+        ariaLabel={`${guide.title} Hero`}
+        breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
+        badge={guide.category}
+        title={guide.title}
+        typingPhrases={
+          GUIDE_HERO_TYPING_PHRASES[guide.slug] || [
+            `${guide.category} Planning Guide`,
+            'Objective Borrowing Insights',
+          ]
+        }
+        description={guide.excerpt}
+        metaRow={
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-            <span className="px-3 py-1 rounded-full bg-gold/20 text-gold-light border border-gold/40 font-bold">
-              {guide.category}
-            </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
               {guide.readTime}
             </span>
-            {guide.updatedDate && (
-              <span>Updated: {guide.updatedDate}</span>
-            )}
+            {guide.updatedDate && <span>Updated: {guide.updatedDate}</span>}
           </div>
-
-          <h1 className="font-heading text-2xl sm:text-4xl font-extrabold leading-tight">
-            <span className="block text-white">{guide.title}</span>
-            <TextType
-              text={
-                GUIDE_HERO_TYPING_PHRASES[guide.slug] || [
-                  `${guide.category} Planning Guide`,
-                  'Objective Borrowing Insights',
-                ]
-              }
-              typingSpeed={75}
-              pauseDuration={1500}
-              deletingSpeed={50}
-              deleteMode="backspace"
-              typeEffect="none"
-              mistakes={0}
-              cursorStyle="underscore"
-              cursorGlide
-              showCursor
-              cursorColor="#D4AF37"
-              prefixColor="currentColor"
-              cursorBlinkDuration={0.5}
-              cursorCharacter="_"
-              prefix=""
-              className="block text-gold text-lg sm:text-xl font-bold mt-3 leading-snug"
-            />
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            {guide.excerpt}
-          </p>
-        </div>
-      </section>
+        }
+        media={{
+          src: guide.image,
+          alt: guide.title,
+          caption: guide.category,
+          tag: guide.readTime,
+          iconName: 'Sparkles',
+          width: 1200,
+          height: 750,
+          sizes: '(max-width: 1024px) 100vw, 44vw',
+        }}
+        curveFill="#F8FAFC"
+        compact
+        titleClassName="text-[clamp(1.75rem,3.3vw,2.65rem)] leading-[1.12]"
+      >
+        <Link
+          href="/guides"
+          className="inline-flex items-center gap-2 text-xs font-bold text-gold hover:underline"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Back to All Financial Guides</span>
+        </Link>
+      </PageHeroShell>
 
       <article className="py-14 sm:py-16 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-card">
-            <ImageSkeleton
-              src={guide.image}
-              alt={guide.title}
-              width={1200}
-              height={750}
-              priority
-              sizes="(max-width: 1024px) 100vw, 896px"
-              wrapperClassName="aspect-[16/9]"
-            />
-          </div>
-
           {/* AEO Direct Answer Summary Box */}
           {guide.quickAnswer && (
             <aside
