@@ -103,25 +103,45 @@ input[type='range'].af-slider::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* Subtle Skeleton Shimmer */
-@keyframes afShimmer {
+/* GPU-Composited Wave Skeleton Shimmer */
+@keyframes afSkeletonWave {
   0% {
-    background-position: -200% 0;
+    transform: translateX(-100%);
   }
   100% {
-    background-position: 200% 0;
+    transform: translateX(100%);
   }
 }
 
+.af-skeleton-wave,
 .af-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #E2E8F0;
+}
+
+.af-skeleton-wave::after,
+.af-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
   background: linear-gradient(
     90deg,
-    #E2E8F0 0%,
-    #F8FAFC 50%,
-    #E2E8F0 100%
+    transparent 0%,
+    rgba(248, 250, 252, 0.72) 50%,
+    transparent 100%
   );
-  background-size: 200% 100%;
-  animation: afShimmer 1.6s ease-in-out infinite;
+  animation: afSkeletonWave 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-skeleton-wave::after,
+  .af-skeleton-shimmer::after {
+    animation: none !important;
+    display: none;
+  }
 }
 
 /* Responsive Data Table Container Query Support */

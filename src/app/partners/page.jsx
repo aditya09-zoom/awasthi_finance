@@ -123,7 +123,11 @@ export default function PartnersPage() {
           </div>
 
           {/* Transparent Facilitator Disclosure */}
-          <div className="max-w-4xl mx-auto bg-white rounded-3xl p-7 sm:p-10 border-2 border-gold/40 shadow-card space-y-4">
+          <BorderBeamCard
+            duration={9.5}
+            borderWidth={1.5}
+            className="max-w-4xl mx-auto p-7 sm:p-10 border-2 border-gold/40 space-y-4"
+          >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy bg-gold-muted px-3.5 py-1.5 rounded-full border border-gold/40">
               <ShieldCheck className="w-4 h-4 text-gold-dark" aria-hidden="true" />
               <span>Transparency &amp; Partner Verification Policy</span>
@@ -142,7 +146,7 @@ export default function PartnersPage() {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
             </div>
-          </div>
+          </BorderBeamCard>
         </div>
       </section>
 

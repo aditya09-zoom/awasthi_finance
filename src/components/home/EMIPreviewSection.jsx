@@ -18,12 +18,12 @@ export default function EMIPreviewSection() {
 
         <EMICalculator compactPreview />
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-center">
-          <Button href="/emi-calculator" variant="navy" size="md">
+        <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4 text-center">
+          <Button href="/emi-calculator" variant="navy" size="lg" className="w-full sm:w-auto">
             <span>Explore Full EMI &amp; Yearly Amortization Table</span>
             <ArrowRight className="w-4 h-4 text-gold" aria-hidden="true" />
           </Button>
-          <Button href="/overdraft-calculator" variant="outline" size="md">
+          <Button href="/overdraft-calculator" variant="outline" size="lg" className="w-full sm:w-auto">
             <Layers className="w-4 h-4 text-gold-dark" aria-hidden="true" />
             <span>Try Daily Overdraft Calculator</span>
           </Button>

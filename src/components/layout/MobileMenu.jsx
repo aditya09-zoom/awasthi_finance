@@ -62,7 +62,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             transition={{ duration: 0.2 }}
             onClick={onClose}
             aria-hidden="true"
-            className="fixed inset-0 bg-navy/60 backdrop-blur-xs z-50 lg:hidden"
+            className="fixed inset-0 bg-[#07122B]/75 backdrop-blur-sm z-50 lg:hidden"
           />
 
           <motion.div
@@ -73,60 +73,74 @@ export default function MobileMenu({ isOpen, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white z-50 shadow-2xl flex flex-col lg:hidden"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0B1224] text-white border-l border-gold/30 z-50 shadow-2xl flex flex-col overflow-hidden lg:hidden"
           >
-            {/* Top Drawer Header with Supplied Logo */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-white">
-              <Link href="/" onClick={onClose} className="inline-flex items-center">
+            {/* Subtle Ambient Navy & Gold Glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold/15 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-24 -left-16 w-48 h-48 rounded-full bg-navy-light/60 blur-3xl"
+            />
+
+            {/* Top Drawer Header with Brand Logo Pill */}
+            <div className="relative z-10 flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#07122B]/80">
+              <Link
+                href="/"
+                onClick={onClose}
+                className="inline-flex items-center bg-white px-3 py-1.5 rounded-xl border border-gold/40 shadow-sm"
+              >
                 <Image
                   src="/images/branding/awasthi-finance-logo.webp"
                   alt="AWASTHI FINANCE - Trusted Finance Partner"
                   width={220}
                   height={110}
-                  className="h-11 w-auto object-contain"
+                  className="h-9 w-auto object-contain"
                 />
               </Link>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="p-2.5 rounded-xl text-navy hover:bg-slate-100 transition-colors"
+                className="p-2.5 rounded-xl bg-white/[0.06] text-gold border border-gold/40 hover:bg-white/[0.12] hover:border-gold transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
-                <X className="w-6 h-6" aria-hidden="true" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Scrollable Links */}
-            <nav aria-label="Mobile Primary" className="flex-1 overflow-y-auto px-5 py-5 space-y-1.5">
+            <nav aria-label="Mobile Primary" className="relative z-10 flex-1 overflow-y-auto px-5 py-5 space-y-2">
               <MobileNavLink href="/" currentPath={pathname} label="Home" />
               <MobileNavLink href="/about" currentPath={pathname} label="About Us" />
 
               {/* Loan Services Disclosure */}
-              <div className="border border-slate-200/80 rounded-xl overflow-hidden bg-surface">
+              <div className="border border-white/10 rounded-xl overflow-hidden bg-white/[0.04]">
                 <button
                   type="button"
                   onClick={() => setLoansExpanded((v) => !v)}
                   aria-expanded={loansExpanded}
                   aria-controls="mobile-loans-submenu"
-                  className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-navy hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white hover:bg-white/[0.06] transition-colors"
                 >
                   <span>Loan Services</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-gold-dark transition-transform duration-200 ${
+                    className={`w-4 h-4 text-gold transition-transform duration-200 ${
                       loansExpanded ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
                   />
                 </button>
                 {loansExpanded && (
-                  <div id="mobile-loans-submenu" className="px-3 pb-3 pt-1 space-y-1 border-t border-slate-200/70">
+                  <div id="mobile-loans-submenu" className="px-3 pb-3 pt-1.5 space-y-1 border-t border-white/10">
                     <Link
                       href="/services"
                       aria-current={pathname === '/services' ? 'page' : undefined}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold ${
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                         pathname === '/services'
-                          ? 'bg-navy text-gold'
-                          : 'text-navy hover:bg-gold-muted'
+                          ? 'bg-gold text-navy shadow-gold'
+                          : 'text-gold-light hover:bg-white/[0.08]'
                       }`}
                     >
                       <span>View All Loan Services</span>
@@ -141,13 +155,13 @@ export default function MobileMenu({ isOpen, onClose }) {
                           aria-current={active ? 'page' : undefined}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
                             active
-                              ? 'bg-navy text-white font-semibold'
-                              : 'text-slatepro-dark hover:bg-white hover:text-navy'
+                              ? 'bg-gold text-navy font-bold shadow-gold'
+                              : 'text-slate-200 hover:bg-white/[0.08] hover:text-white'
                           }`}
                         >
                           <IconMapper
                             name={item.iconName}
-                            className={`w-4 h-4 shrink-0 ${active ? 'text-gold' : 'text-gold-dark'}`}
+                            className={`w-4 h-4 shrink-0 ${active ? 'text-navy' : 'text-gold'}`}
                           />
                           <span>{item.title}</span>
                         </Link>
@@ -158,24 +172,24 @@ export default function MobileMenu({ isOpen, onClose }) {
               </div>
 
               {/* Calculators Disclosure */}
-              <div className="border border-slate-200/80 rounded-xl overflow-hidden bg-surface">
+              <div className="border border-white/10 rounded-xl overflow-hidden bg-white/[0.04]">
                 <button
                   type="button"
                   onClick={() => setCalcsExpanded((v) => !v)}
                   aria-expanded={calcsExpanded}
                   aria-controls="mobile-calculators-submenu"
-                  className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-navy hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3 text-left font-semibold text-white hover:bg-white/[0.06] transition-colors"
                 >
                   <span>Financial Calculators</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-gold-dark transition-transform duration-200 ${
+                    className={`w-4 h-4 text-gold transition-transform duration-200 ${
                       calcsExpanded ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
                   />
                 </button>
                 {calcsExpanded && (
-                  <div id="mobile-calculators-submenu" className="px-3 pb-3 pt-1 space-y-1 border-t border-slate-200/70">
+                  <div id="mobile-calculators-submenu" className="px-3 pb-3 pt-1.5 space-y-1 border-t border-white/10">
                     {CALCULATOR_DROPDOWN_ITEMS.map((calc) => {
                       const active = pathname === calc.href;
                       return (
@@ -185,13 +199,13 @@ export default function MobileMenu({ isOpen, onClose }) {
                           aria-current={active ? 'page' : undefined}
                           className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                             active
-                              ? 'bg-navy text-white font-semibold'
-                              : 'text-slatepro-dark hover:bg-white hover:text-navy'
+                              ? 'bg-gold text-navy font-bold shadow-gold'
+                              : 'text-slate-200 hover:bg-white/[0.08] hover:text-white'
                           }`}
                         >
                           <IconMapper
                             name={calc.iconName}
-                            className={`w-4 h-4 shrink-0 ${active ? 'text-gold' : 'text-gold-dark'}`}
+                            className={`w-4 h-4 shrink-0 ${active ? 'text-navy' : 'text-gold'}`}
                           />
                           <span>{calc.title}</span>
                         </Link>
@@ -207,9 +221,9 @@ export default function MobileMenu({ isOpen, onClose }) {
             </nav>
 
             {/* Drawer Footer CTAs */}
-            <div className="p-5 border-t border-slate-200 bg-surface space-y-2.5">
+            <div className="relative z-10 p-5 border-t border-white/10 bg-[#07122B]/95 space-y-2.5">
               {phoneHint && (
-                <p role="status" className="text-xs text-navy bg-gold-muted border border-gold/40 rounded-lg p-2.5">
+                <p role="status" className="text-xs text-gold-light bg-white/[0.08] border border-gold/40 rounded-lg p-2.5">
                   Configure official phone number in <code>src/data/contact.js</code>, or connect instantly via Apply Now / WhatsApp below.
                 </p>
               )}
@@ -229,7 +243,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                       setPhoneHint(true);
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-navy text-white font-semibold text-xs hover:bg-navy-light transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.06] text-white border border-gold/40 font-semibold text-xs hover:bg-white/[0.12] transition-colors"
                 >
                   <FaPhoneAlt className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
                   <span>Call Now</span>
@@ -260,8 +274,8 @@ function MobileNavLink({ href, currentPath, label }) {
       aria-current={isActive ? 'page' : undefined}
       className={`block px-4 py-3 rounded-xl font-semibold text-sm transition-colors ${
         isActive
-          ? 'bg-navy text-white border-l-4 border-gold'
-          : 'text-navy hover:bg-slate-100'
+          ? 'bg-gold text-navy font-bold shadow-gold'
+          : 'text-slate-100 hover:bg-white/[0.07] hover:text-gold-light'
       }`}
     >
       {label}

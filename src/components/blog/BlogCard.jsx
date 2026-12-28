@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import ImageSkeleton from '@/components/common/ImageSkeleton';
 import BorderBeamCard from '@/components/common/BorderBeamCard';
+import Reveal from '@/components/common/Reveal';
 import { formatBlogDate, formatBlogDateShort } from '@/data/blogs';
 
 export default function BlogCard({
@@ -13,15 +14,16 @@ export default function BlogCard({
   const shortTime = (post.readingTime || '').replace(' read', '');
 
   return (
-    <BorderBeamCard
-      as="article"
-      duration={9.5}
-      delay={-(index * 1.4)}
-      borderWidth={1.5}
-      className={`h-full min-w-0 flex ${
-        wideOnMobile ? 'flex-row md:flex-col' : 'flex-col'
-      }`}
-    >
+    <Reveal delay={Math.min(index, 5) * 0.05} className="h-full min-w-0">
+      <BorderBeamCard
+        as="article"
+        duration={9.5}
+        delay={-(index * 1.4)}
+        borderWidth={1.5}
+        className={`h-full min-w-0 flex ${
+          wideOnMobile ? 'flex-row md:flex-col' : 'flex-col'
+        }`}
+      >
       {/* Topic-Specific Cover Image */}
       <Link
         href={`/blog/${post.slug}`}
@@ -114,6 +116,7 @@ export default function BlogCard({
           </Link>
         </div>
       </div>
-    </BorderBeamCard>
+      </BorderBeamCard>
+    </Reveal>
   );
 }

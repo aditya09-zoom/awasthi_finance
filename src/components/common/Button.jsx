@@ -27,7 +27,7 @@ export default function Button({
   const isDisabled = disabled || isBusy;
 
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 select-none active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 select-none md:hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed';
 
   const variants = {
     gold: 'bg-gold text-navy hover:bg-gold-light shadow-gold border border-gold-dark/20',

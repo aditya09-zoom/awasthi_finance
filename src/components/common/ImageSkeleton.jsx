@@ -2,10 +2,14 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { ShieldCheck } from 'lucide-react';
+import Skeleton from '@/components/common/Skeleton';
 
 /**
- * Next.js Image wrapper with animated shimmer skeleton that smoothly disappears once loaded.
- * Prevents CLS via fixed aspect/dimensions and never displays skeleton indefinitely.
+ * Optimized Next.js Image wrapper with wave skeleton loading & broken-image fallback.
+ * - Priority / LCP images render immediately without opacity delay (`fetchPriority="high"`).
+ * - Below-the-fold images lazy-load (`loading="lazy"`, `decoding="async"`).
+ * - Prevents CLS via fixed aspect/dimensions.
  */
 export default function ImageSkeleton({
   src,
@@ -18,30 +22,53 @@ export default function ImageSkeleton({
   wrapperClassName = '',
   imageFit = 'object-cover',
 }) {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
+  const [hasError, setHasError] = useState(false);
 
   return (
     <div className={`relative overflow-hidden bg-slate-100 ${wrapperClassName}`}>
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 af-skeleton-shimmer z-10 pointer-events-none"
+      {!loaded && !hasError && (
+        <Skeleton
+          animation="wave"
+          variant="rectangular"
+          width="100%"
+          height="100%"
+          className="absolute inset-0 z-10 pointer-events-none"
         />
       )}
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        loading={priority ? undefined : 'lazy'}
-        sizes={sizes}
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
-        className={`w-full h-full ${imageFit} transition-all duration-500 ${
-          loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.01]'
-        } ${className}`}
-      />
+
+      {hasError ? (
+        <div
+          role="img"
+          aria-label={alt || 'AWASTHI FINANCE visual'}
+          className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-navy to-navy-dark text-gold/80 p-4 text-center"
+        >
+          <ShieldCheck className="w-8 h-8 mb-1.5" aria-hidden="true" />
+          <span className="text-[11px] font-semibold text-slate-300 tracking-wide">
+            AWASTHI FINANCE
+          </span>
+        </div>
+      ) : (
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          priority={priority}
+          fetchPriority={priority ? 'high' : 'auto'}
+          loading={priority ? undefined : 'lazy'}
+          decoding="async"
+          sizes={sizes}
+          onLoad={() => setLoaded(true)}
+          onError={() => {
+            setHasError(true);
+            setLoaded(true);
+          }}
+          className={`w-full h-full ${imageFit} transition-all duration-500 ${
+            loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.01]'
+          } ${className}`}
+        />
+      )}
     </div>
   );
 }

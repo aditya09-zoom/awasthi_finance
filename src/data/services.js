@@ -39,18 +39,26 @@ export const CORE_LOAN_SERVICES = [
       {
         title: 'Medical & Healthcare Contingencies',
         desc: 'Bridge planned procedures or unforeseen family medical expenses while preserving core emergency savings.',
+        image: '/images/use-cases/personal-medical.webp',
+        imageAlt: 'Calm private clinic lounge with navy leather sofa, brass stethoscope, and white folder on marble table',
       },
       {
         title: 'Weddings & Family Celebrations',
         desc: 'Plan major family events with structured monthly installments aligned to your household cash flow.',
+        image: '/images/use-cases/personal-wedding.webp',
+        imageAlt: 'Luxury wedding table setting with gold rings in navy velvet box and white floral arrangement',
       },
       {
         title: 'Home Renovation & Interiors',
         desc: 'Upgrade home interiors, modular kitchens, or structural repairs without taking a long-term mortgage.',
+        image: '/images/use-cases/personal-renovation.webp',
+        imageAlt: 'Contemporary living room with navy cabinetry, gold pendant lighting, and interior material swatches',
       },
       {
         title: 'Debt Consolidation',
         desc: 'Consolidate multiple high-cost revolving balances into a single trackable repayment schedule.',
+        image: '/images/use-cases/personal-consolidation.webp',
+        imageAlt: 'Three document slips converging into a navy folio beside calculator and gold pen on dark slate',
       },
     ],
     eligibilityFactors: [
@@ -123,18 +131,26 @@ export const CORE_LOAN_SERVICES = [
       {
         title: 'New or Resale Home Purchase',
         desc: 'Structured mortgage financing for builder apartments, society flats, or independent residential houses.',
+        image: '/images/use-cases/home-purchase.webp',
+        imageAlt: 'Contemporary apartment building with brass house keys on white marble ledge',
       },
       {
         title: 'Self-Construction on Owned Plot',
         desc: 'Stage-linked construction disbursement aligned with architectural progress on your residential plot.',
+        image: '/images/use-cases/home-self-construction.webp',
+        imageAlt: 'Architectural wooden house scale model on blueprints with gold ruler and brass compass',
       },
       {
         title: 'Home Extension & Structural Upgrade',
         desc: 'Add rooms, additional floors, or major structural enhancements to your existing residence.',
+        image: '/images/use-cases/home-extension.webp',
+        imageAlt: 'Modern two-story residence with warm illuminated glass terrace extension at twilight',
       },
       {
         title: 'Home Loan Balance Transfer',
         desc: 'Evaluate transferring an existing housing loan to restructure tenure or optimize overall repayment outgo.',
+        image: '/images/use-cases/home-balance-transfer.webp',
+        imageAlt: 'White document folder, navy calculator, gold pen, and miniature house model on dark slate',
       },
     ],
     eligibilityFactors: [
@@ -207,18 +223,26 @@ export const CORE_LOAN_SERVICES = [
       {
         title: 'Working Capital & Inventory Cycles',
         desc: 'Manage raw-material procurement, seasonal stock buildup, and receivable cycles smoothly.',
+        image: '/images/use-cases/business-working-capital.webp',
+        imageAlt: 'Organized logistics storage room with navy and white inventory shelves and tablet on wooden counter',
       },
       {
         title: 'Machinery & Equipment Upgrades',
         desc: 'Acquire modern production equipment, commercial technology, or operational infrastructure.',
+        image: '/images/use-cases/business-machinery.webp',
+        imageAlt: 'Pristine industrial workshop featuring dark-navy and brushed-steel CNC manufacturing machinery',
       },
       {
         title: 'Office, Retail & Warehouse Expansion',
         desc: 'Fund new storefronts, commercial fit-outs, distribution hubs, or team expansion.',
+        image: '/images/use-cases/business-expansion.webp',
+        imageAlt: 'Contemporary glass-and-limestone commercial office and retail storefront illuminated at twilight',
       },
       {
         title: 'Revolving Overdraft Facility Planning',
         desc: 'Pay daily interest strictly on utilized funds rather than the entire sanctioned credit limit.',
+        image: '/images/use-cases/business-overdraft.webp',
+        imageAlt: 'Executive desk with brushed-gold circular sculpture, navy folio, calculator, gold pen, and folders',
       },
     ],
     eligibilityFactors: [
@@ -288,14 +312,20 @@ export const CORE_LOAN_SERVICES = [
       {
         title: 'Individual & Family Passenger Cars',
         desc: 'Purchase a brand-new car for daily commuting and family travel with predictable monthly EMIs.',
+        image: '/images/use-cases/car-family-suv.webp',
+        imageAlt: 'Pearl-white family SUV parked in the sunlit driveway of a contemporary limestone home',
       },
       {
         title: 'Electric & Hybrid Vehicle Purchases',
         desc: 'Explore structured auto financing options for modern EV and hybrid models.',
+        image: '/images/use-cases/car-electric-hybrid.webp',
+        imageAlt: 'Deep-navy electric crossover parked beside a wall-mounted EV home charger in a clean garage',
       },
       {
         title: 'Company & Executive Car Purchase',
         desc: 'Acquire vehicles registered under a proprietorship, partnership, or corporate entity.',
+        image: '/images/use-cases/car-executive-sedan.webp',
+        imageAlt: 'Deep-navy executive sedan parked outside a modern glass-and-limestone corporate office plaza',
       },
     ],
     eligibilityFactors: [
@@ -361,14 +391,20 @@ export const CORE_LOAN_SERVICES = [
       {
         title: 'Overseas Masters & STEM Programs',
         desc: 'Coordinate financial documentation for tuition, living expenses, and visa solvency requirements.',
+        image: '/images/use-cases/education-overseas-stem.webp',
+        imageAlt: 'Study desk with brass globe, STEM glass prisms, navy travel folio, laptop, and brass lamp',
       },
       {
         title: 'Premier Indian University Degrees',
         desc: 'Finance engineering, management, medical, law, and specialized professional degrees in India.',
+        image: '/images/use-cases/education-indian-university.webp',
+        imageAlt: 'Sunlit limestone university colonnades with stacked navy hardcover books on stone bench',
       },
       {
         title: 'Executive & Skill Upgradation Programs',
         desc: 'Explore financing options for accredited executive and career-advancement certifications.',
+        image: '/images/use-cases/education-executive-skills.webp',
+        imageAlt: 'Executive desk with graduation cap, gold tassel, tablet, navy notebook, and gold pen',
       },
     ],
     eligibilityFactors: [

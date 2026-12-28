@@ -69,6 +69,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
       <body className="min-h-screen flex flex-col font-sans bg-surface text-navy antialiased">
+        <noscript>
+          <style>{`.af-reveal-safe{opacity:1!important;transform:none!important;}`}</style>
+        </noscript>
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <MotionProvider>
           <a href="#main-content" className="skip-link">

@@ -32,6 +32,7 @@ import {
 } from '@/lib/emiCalculator';
 import { formatINR, formatCompactINR } from '@/lib/formatters';
 import Button from '@/components/common/Button';
+import Reveal from '@/components/common/Reveal';
 
 const CHART_COLORS = ['#0B1B3F', '#D4AF37'];
 
@@ -120,11 +121,12 @@ export default function EMICalculator({
   const sliderTenure = Math.min(maxTenureSlider, Math.max(1, Number(tenureInput) || 1));
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       {/* Main Calculator Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
         {/* Left Column: Interactive Inputs & Sliders */}
-        <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 space-y-7">
+        <Reveal direction="left" className="lg:col-span-7 flex flex-col min-w-0">
+          <div className="flex-1 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-card border border-slate-200/90 flex flex-col justify-between gap-6 sm:gap-7 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
               <h3 className="font-heading text-lg sm:text-xl font-bold text-navy">
@@ -374,10 +376,12 @@ export default function EMICalculator({
               <p className="font-medium">{result.error}</p>
             </div>
           )}
-        </div>
+          </div>
+        </Reveal>
 
         {/* Right Column: Real-Time EMI Summary & Pie Breakdown */}
-        <div className="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-card-hover border border-gold/30 space-y-6">
+        <Reveal direction="right" delay={0.08} className="lg:col-span-5 flex flex-col min-w-0">
+          <div className="flex-1 bg-navy text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-card-hover border border-gold/30 flex flex-col justify-between gap-5 sm:gap-6 min-w-0">
           <div className="text-center pb-5 border-b border-white/10">
             <p className="text-xs font-bold uppercase tracking-widest text-gold mb-2">
               Estimated Monthly EMI
@@ -501,7 +505,8 @@ export default function EMICalculator({
               </Button>
             )}
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
 
       {/* Full Page Extras: Yearly Bar Chart + Expandable Amortization Schedule Table */}

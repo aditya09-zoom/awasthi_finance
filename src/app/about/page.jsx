@@ -12,6 +12,7 @@ import CardGrid from '@/components/common/CardGrid';
 import Button from '@/components/common/Button';
 import Reveal from '@/components/common/Reveal';
 import BorderBeamCard from '@/components/common/BorderBeamCard';
+import BorderBeam from '@/components/common/BorderBeam';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import PageHeroShell from '@/components/common/PageHeroShell';
@@ -105,37 +106,42 @@ export default function AboutPage() {
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <div className="bg-surface rounded-3xl p-7 sm:p-9 border border-slate-200/90 shadow-card space-y-4">
-              <h3 className="font-heading text-2xl font-bold text-navy">
-                Our Advisory Philosophy
-              </h3>
-              <p className="text-sm sm:text-base text-slatepro leading-relaxed">
-                Navigating personal loans, residential mortgages, auto loans, academic credit, or working-capital facilities often feels overwhelming when paperwork checklists and amortization math are scattered across multiple sources.
-              </p>
-              <p className="text-sm sm:text-base text-slatepro leading-relaxed">
-                At <strong>AWASTHI FINANCE</strong>, we organize the entire pre-application journey—helping borrowers compare fixed-EMI term structures against daily-interest overdraft lines, verify documentation readiness upfront, and approach regulated lending institutions with well-prepared enquiries.
-              </p>
-            </div>
+            <Reveal direction="left" className="h-full">
+              <BorderBeamCard duration={9.5} borderWidth={1.5} className="h-full bg-surface p-7 sm:p-9 space-y-4">
+                <h3 className="font-heading text-2xl font-bold text-navy">
+                  Our Advisory Philosophy
+                </h3>
+                <p className="text-sm sm:text-base text-slatepro leading-relaxed">
+                  Navigating personal loans, residential mortgages, auto loans, academic credit, or working-capital facilities often feels overwhelming when paperwork checklists and amortization math are scattered across multiple sources.
+                </p>
+                <p className="text-sm sm:text-base text-slatepro leading-relaxed">
+                  At <strong>AWASTHI FINANCE</strong>, we organize the entire pre-application journey—helping borrowers compare fixed-EMI term structures against daily-interest overdraft lines, verify documentation readiness upfront, and approach regulated lending institutions with well-prepared enquiries.
+                </p>
+              </BorderBeamCard>
+            </Reveal>
 
-            <div className="bg-navy text-white rounded-3xl p-7 sm:p-9 shadow-card-hover border border-gold/30 space-y-5">
-              <h3 className="font-heading text-2xl font-bold text-gold">
-                What Sets Our Approach Apart
-              </h3>
-              <ul className="space-y-3.5 text-sm sm:text-base text-slate-200" role="list">
-                {[
-                  'Comprehensive coverage across 8+ retail, asset-backed, and MSME credit categories',
-                  'Real-time reducing-balance EMI and daily Overdraft calculation engines',
-                  'Dedicated Salaried and Self-Employed documentation checklists on every loan page',
-                  'Strict ethical policy: zero fabricated rates, zero fake reviews, zero false guarantees',
-                  'Direct, customer-controlled WhatsApp and phone consultation workflow',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Reveal direction="right" delay={0.08} className="h-full">
+              <div className="h-full af-border-beam-card group relative cursor-pointer bg-navy text-white rounded-2xl sm:rounded-3xl p-7 sm:p-9 shadow-card-hover border border-gold/30 overflow-hidden transition-all duration-300 hover:-translate-y-1 space-y-5">
+                <h3 className="font-heading text-2xl font-bold text-gold">
+                  What Sets Our Approach Apart
+                </h3>
+                <ul className="space-y-3.5 text-sm sm:text-base text-slate-200" role="list">
+                  {[
+                    'Comprehensive coverage across 8+ retail, asset-backed, and MSME credit categories',
+                    'Real-time reducing-balance EMI and daily Overdraft calculation engines',
+                    'Dedicated Salaried and Self-Employed documentation checklists on every loan page',
+                    'Strict ethical policy: zero fabricated rates, zero fake reviews, zero false guarantees',
+                    'Direct, customer-controlled WhatsApp and phone consultation workflow',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <BorderBeam duration={9.5} delay={-3} borderWidth={1.5} />
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

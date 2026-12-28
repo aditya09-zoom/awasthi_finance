@@ -24,7 +24,7 @@ export default function BorderBeamCard({
 }) {
   return (
     <Component
-      className={`af-border-beam-card group relative bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-gold/50 overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ${
+      className={`af-border-beam-card group relative cursor-pointer bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-gold/50 overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ${
         hoverLift ? 'hover:-translate-y-1' : ''
       } ${className}`}
       {...rest}

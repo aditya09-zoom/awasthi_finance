@@ -13,6 +13,7 @@ import Reveal from '@/components/common/Reveal';
 import FAQAccordion from '@/components/common/FAQAccordion';
 import ImageSkeleton from '@/components/common/ImageSkeleton';
 import BorderBeamCard from '@/components/common/BorderBeamCard';
+import BorderBeam from '@/components/common/BorderBeam';
 import ContactCTAClient from '@/components/home/ContactCTAClient';
 import {
   VERIFIED_PARTNERS,
@@ -148,7 +149,7 @@ export function HowItWorksSection() {
         <CardGrid variant="four">
           {JOURNEY_STEPS.map(({ step, title, description, Icon }, idx) => (
             <Reveal key={step} delay={idx * 0.07} className="h-full">
-              <div className="relative h-full bg-navy-light/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-white/10 hover:border-gold/50 transition-colors flex flex-col">
+              <div className="af-border-beam-card group relative cursor-pointer h-full bg-navy-light/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-white/10 hover:border-gold/50 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col">
                 <div className="flex items-center justify-between mb-3.5 sm:mb-5">
                   <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gold text-navy flex items-center justify-center font-bold shadow-gold shrink-0">
                     <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
@@ -161,6 +162,7 @@ export function HowItWorksSection() {
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2 sm:mt-2.5 flex-1">
                   {description}
                 </p>
+                <BorderBeam duration={9.5} delay={-(idx * 1.8)} borderWidth={1.5} />
               </div>
             </Reveal>
           ))}

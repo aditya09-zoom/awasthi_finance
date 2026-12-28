@@ -17,7 +17,7 @@ export default function LoanCard({ service, index = 0 }) {
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
       whileHover={prefersReducedMotion ? undefined : { y: -6 }}
-      className="af-border-beam-card group relative bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-gold/50 transition-[box-shadow,border-color] duration-300 flex flex-col overflow-hidden h-full"
+      className="af-border-beam-card group relative cursor-pointer bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-gold/50 transition-[box-shadow,border-color] duration-300 flex flex-col overflow-hidden h-full"
     >
       {/* Card Image with Skeleton & Subtle Hover Zoom */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">

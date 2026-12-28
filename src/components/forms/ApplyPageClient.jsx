@@ -9,6 +9,9 @@ import {
 } from 'lucide-react';
 import ContactEnquiryForm from '@/components/forms/ContactEnquiryForm';
 import PageHeroShell from '@/components/common/PageHeroShell';
+import BorderBeamCard from '@/components/common/BorderBeamCard';
+import BorderBeam from '@/components/common/BorderBeam';
+import Reveal from '@/components/common/Reveal';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 
 export default function ApplyPageClient() {
@@ -43,7 +46,7 @@ export default function ApplyPageClient() {
       <section className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-7">
+            <Reveal direction="left" className="lg:col-span-7">
               <ContactEnquiryForm
                 defaultLoanType={initialType}
                 defaultLoanAmount={initialAmount}
@@ -52,10 +55,10 @@ export default function ApplyPageClient() {
                 heading="Loan Requirement Details"
                 subheading="Validate your information below to launch a pre-filled WhatsApp enquiry directly with AWASTHI FINANCE."
               />
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-card space-y-4">
+            <Reveal direction="right" delay={0.08} className="lg:col-span-5 space-y-6">
+              <BorderBeamCard duration={9.5} borderWidth={1.5} className="p-7 space-y-4">
                 <h2 className="font-heading text-xl font-bold text-navy">
                   What Happens Next?
                 </h2>
@@ -74,9 +77,9 @@ export default function ApplyPageClient() {
                     </li>
                   ))}
                 </ol>
-              </div>
+              </BorderBeamCard>
 
-              <div className="bg-navy text-white rounded-3xl p-7 border border-gold/30 shadow-card space-y-4">
+              <div className="af-border-beam-card group relative cursor-pointer bg-navy text-white rounded-3xl p-7 border border-gold/30 shadow-card overflow-hidden transition-all duration-300 hover:-translate-y-1 space-y-4">
                 <h3 className="font-heading text-lg font-bold text-gold">
                   Model Your Repayment First
                 </h3>
@@ -99,6 +102,7 @@ export default function ApplyPageClient() {
                     <span>Open Daily Overdraft Calculator</span>
                   </Link>
                 </div>
+                <BorderBeam duration={9.5} delay={-3} borderWidth={1.5} />
               </div>
 
               <div className="p-5 rounded-2xl bg-gold-muted/70 border border-gold/40 text-xs text-navy flex items-start gap-2.5">
@@ -107,7 +111,7 @@ export default function ApplyPageClient() {
                   <strong>Important Regulatory Note:</strong> Preparing or sending a loan enquiry does not guarantee loan sanction. Final credit approval, interest rates, and terms rest solely with the respective regulated Bank or NBFC.
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

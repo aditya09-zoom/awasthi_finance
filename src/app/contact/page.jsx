@@ -10,6 +10,7 @@ import FAQAccordion from '@/components/common/FAQAccordion';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import PageHeroShell from '@/components/common/PageHeroShell';
+import Reveal from '@/components/common/Reveal';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 import {
   CONTACT_CONFIG,
@@ -62,7 +63,7 @@ export default function ContactPage() {
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Info Cards */}
-            <div className="lg:col-span-5 space-y-6">
+            <Reveal direction="left" className="lg:col-span-5 space-y-6">
               <div className="bg-navy text-white rounded-3xl p-7 sm:p-8 shadow-card-hover border border-gold/30 space-y-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-gold">
@@ -142,15 +143,15 @@ export default function ContactPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Validated Form */}
-            <div className="lg:col-span-7">
+            <Reveal direction="right" delay={0.08} className="lg:col-span-7">
               <ContactEnquiryForm
                 heading="Send a Loan or Consultation Enquiry"
                 subheading="Fill in your requirement below. Upon validation, WhatsApp will open with your formatted enquiry pre-filled and ready to send."
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
