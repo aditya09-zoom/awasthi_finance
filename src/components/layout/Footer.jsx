@@ -239,8 +239,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Legal Links */}
-        <div className="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+        <div className="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs text-slate-300 text-center sm:text-left">
           <p>© {currentYear} AWASTHI FINANCE. All rights reserved.</p>
+          <p>
+            Design And Developed By -{' '}
+            <a
+              href="https://www.zoomdigital.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold hover:text-gold-light underline-offset-4 hover:underline transition-colors"
+            >
+              Zoom Digital
+            </a>
+          </p>
           <div className="flex items-center gap-6">
             {FOOTER_LINKS.legal.map((item) => (
               <Link
