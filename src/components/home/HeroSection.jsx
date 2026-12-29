@@ -166,7 +166,7 @@ export default function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-6 text-left min-w-0"
+            className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left min-w-0"
           >
             <h1 className="font-heading font-black tracking-[-0.03em] leading-[1.06] text-white text-[clamp(2.25rem,4.6vw,3.95rem)] [text-wrap:balance]">
               <span className="block text-white">AWASTHI FINANCE</span>
@@ -190,14 +190,14 @@ export default function HeroSection() {
               />
             </h1>
 
-            <p className="text-base sm:text-[1.0625rem] text-slate-300/90 leading-relaxed max-w-[46ch] [text-wrap:pretty]">
+            <p className="text-base sm:text-[1.0625rem] text-slate-300/90 leading-relaxed max-w-[46ch] mx-auto lg:mx-0 [text-wrap:pretty]">
               …and we’re here to help you navigate it. Explore structured Personal, Home, Business, and Vehicle loan options with transparent EMI planning and clear documentation guidance.
             </p>
 
             <form
               onSubmit={handleQuickStart}
               noValidate
-              className="pt-2 max-w-[30rem] space-y-2.5"
+              className="hidden md:block pt-2 max-w-[30rem] mx-auto lg:mx-0 space-y-2.5"
             >
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <label htmlFor="hero-contact-input" className="sr-only">

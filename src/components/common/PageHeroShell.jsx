@@ -48,9 +48,9 @@ export default function PageHeroShell({
           <div
             className={`${
               hasVisual ? 'lg:col-span-6' : ''
-            } space-y-5 text-left min-w-0`}
+            } space-y-4 sm:space-y-5 text-center lg:text-left min-w-0`}
           >
-            {breadcrumbs && <div className="mb-1">{breadcrumbs}</div>}
+            {breadcrumbs && <div className="hidden md:block mb-1">{breadcrumbs}</div>}
 
             {badge && (
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/[0.06] text-gold-light border border-gold/35">
@@ -59,7 +59,7 @@ export default function PageHeroShell({
               </span>
             )}
 
-            {metaRow && <div>{metaRow}</div>}
+            {metaRow && <div className="flex justify-center lg:justify-start">{metaRow}</div>}
 
             <h1
               className={`font-heading font-black tracking-[-0.03em] leading-[1.07] text-white [text-wrap:balance] ${
@@ -96,12 +96,12 @@ export default function PageHeroShell({
             </h1>
 
             {description && (
-              <p className="text-base sm:text-[1.0625rem] text-slate-300/90 leading-relaxed max-w-[52ch] [text-wrap:pretty]">
+              <p className="text-base sm:text-[1.0625rem] text-slate-300/90 leading-relaxed max-w-[52ch] mx-auto lg:mx-0 [text-wrap:pretty]">
                 {description}
               </p>
             )}
 
-            {children && <div className="pt-1 space-y-5">{children}</div>}
+            {children && <div className="hidden md:block pt-1 space-y-5">{children}</div>}
           </div>
 
           {hasVisual && (

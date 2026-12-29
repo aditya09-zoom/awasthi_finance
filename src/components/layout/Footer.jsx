@@ -57,26 +57,18 @@ export default function Footer() {
       href: CONTACT_CONFIG.socialLinks?.twitter || '',
       Icon: FaXTwitter,
       className: 'bg-[#000000] text-white border border-white/25',
-    },
-    {
-      id: 'youtube',
-      label: 'AWASTHI FINANCE on YouTube',
-      name: 'YouTube',
-      href: CONTACT_CONFIG.socialLinks?.youtube || '',
-      Icon: FaYoutube,
-      className: 'bg-[#FF0000] text-white',
     }
   ];
 
   return (
     <footer className="bg-navy text-white border-t-4 border-gold pb-24 md:pb-0">
-      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-9 sm:gap-x-8 lg:gap-8">
 
-          <div className="lg:col-span-4 space-y-5">
+          <div className="col-span-2 lg:col-span-4 space-y-5 flex flex-col items-center text-center md:items-start md:text-left">
             <Link
               href="/"
-              className="inline-block bg-white px-4 py-2.5 rounded-2xl shadow-md border border-gold/40"
+              className="inline-block bg-white px-4 py-2.5 rounded-2xl shadow-md border border-gold/40 mx-auto md:mx-0"
               aria-label="AWASTHI FINANCE Home"
             >
               <Image
@@ -88,15 +80,15 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+            <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto md:mx-0">
               <strong className="text-white font-semibold">AWASTHI FINANCE</strong> is your dedicated financial guidance and loan facilitation partner—helping individuals, families, and enterprises explore structured personal, housing, vehicle, education, and commercial credit solutions with complete clarity.
             </p>
 
-            <div className="pt-1">
+            <div className="pt-1 w-full">
               <p className="text-xs font-bold uppercase tracking-wider text-gold mb-3">
                 Connect With Us
               </p>
-              <ul className="flex flex-wrap items-center gap-2.5" role="list">
+              <ul className="flex flex-wrap items-center justify-center md:justify-start gap-2.5" role="list">
                 {socialItems.map(({ id, label, name, href, Icon, className, alwaysLive }) => {
                   const isConfigured = alwaysLive || Boolean(href && href.trim());
                   return (
@@ -136,16 +128,16 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-2">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-4">
+          <div className="col-span-1 lg:col-span-2 min-w-0">
+            <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gold mb-3.5 sm:mb-4">
               Quick Links
             </h2>
-            <ul className="space-y-2.5" role="list">
+            <ul className="space-y-2 sm:space-y-2.5" role="list">
               {FOOTER_LINKS.quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-300 hover:text-gold transition-colors inline-flex items-center gap-1"
+                    className="text-xs sm:text-sm text-slate-300 hover:text-gold transition-colors inline-flex items-center gap-1"
                   >
                     <span>{link.label}</span>
                   </Link>
@@ -153,16 +145,16 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-4">
+          <div className="col-span-1 lg:col-span-3 min-w-0">
+            <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-gold mb-3.5 sm:mb-4">
               Loan Services
             </h2>
-            <ul className="space-y-2.5" role="list">
+            <ul className="space-y-2 sm:space-y-2.5" role="list">
               {FOOTER_LINKS.loanServices.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-300 hover:text-gold transition-colors"
+                    className="text-xs sm:text-sm text-slate-300 hover:text-gold transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -170,7 +162,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-3 space-y-6">
+          <div className="col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:block gap-6 lg:space-y-6">
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-4">
                 Financial Calculators

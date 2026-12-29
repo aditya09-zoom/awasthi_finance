@@ -16,7 +16,6 @@ export const CONTACT_CONFIG = {
     instagram: 'https://www.instagram.com/_fastcredit/',
     linkedin: 'https://www.linkedin.com/company/fastcredit/',
     twitter: 'https://x.com/__fastcredit',
-    youtube: '',
   },
 };
 
