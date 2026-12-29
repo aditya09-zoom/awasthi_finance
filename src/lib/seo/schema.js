@@ -1,11 +1,3 @@
-/**
- * Structured Data (JSON-LD) Schema Builders — AWASTHI FINANCE
- *
- * COMPLIANCE RULE:
- * Emit ONLY verified facts matching visible page content.
- * Zero invented ratings, reviews, phone numbers, addresses, interest rates, or fake guarantees.
- */
-
 import { CONTACT_CONFIG } from '@/data/contact';
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, buildAbsoluteUrl } from '@/lib/seo/canonical';
 

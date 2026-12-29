@@ -1,7 +1,3 @@
-/**
- * Breadcrumb Trail Resolver — Reflects Silo Hierarchy
- */
-
 export function buildLoanBreadcrumbs(service) {
   return [
     { label: 'Home', href: '/' },

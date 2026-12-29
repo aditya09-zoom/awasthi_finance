@@ -1,22 +1,5 @@
-/**
- * Client Experience & Testimonials Data
- *
- * COMPLIANCE RULE:
- * Do not invent real customer identities, fabricated names, or fake reviews.
- * Populate `VERIFIED_TESTIMONIALS` only with authentic, consented client testimonials.
- * When empty, the UI transparently presents AWASTHI FINANCE's Client Experience Commitments.
- */
-
 export const VERIFIED_TESTIMONIALS = [
-  // Add authentic, written-consent client reviews here when collected:
-  // {
-  //   id: 'client-1',
-  //   name: 'Verified Client Name',
-  //   role: 'Business Owner',
-  //   loanCategory: 'Business Loan',
-  //   quote: 'Exact verified client feedback...',
-  //   avatar: '/images/testimonials/client-1.webp',
-  // }
+
 ];
 
 export const CLIENT_EXPERIENCE_COMMITMENTS = [

@@ -1,11 +1,3 @@
-/**
- * Complete Loan & Financial Services Catalog — AWASTHI FINANCE
- *
- * Preserves all loan categories and helpful educational structure from the reference website,
- * completely redesigned with verified, responsible financial guidance (no invented interest rates,
- * no fake bank claims, and no guaranteed approval promises).
- */
-
 export const CORE_LOAN_SERVICES = [
   {
     id: 'personal-loan',
@@ -661,9 +653,6 @@ export const CORE_LOAN_SERVICES = [
   },
 ];
 
-/**
- * Complementary Financial Services (also referenced on the reference website's `/services` and `/apply` pages)
- */
 export const COMPLEMENTARY_SERVICES = [
   {
     id: 'overdraft-working-capital',
@@ -697,9 +686,6 @@ export const COMPLEMENTARY_SERVICES = [
   },
 ];
 
-/**
- * Dropdown list of all loan/service categories for Apply Now & Contact Forms
- */
 export const ENQUIRY_LOAN_OPTIONS = [
   'Personal Loan',
   'Home Loan',

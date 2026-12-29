@@ -1,10 +1,3 @@
-/**
- * Reducing-Balance EMI Calculator Engine
- * Formula: EMI = P * r * (1 + r)^n / ((1 + r)^n - 1)
- * Handles zero interest rate, decimals, large values, invalid/negative/empty inputs,
- * Months / Years tenure toggle, and Calendar-Year + Monthly Amortization Schedules.
- */
-
 export const MONTHS_LIST = [
   'January',
   'February',
@@ -24,12 +17,12 @@ export const EMI_DEFAULTS = {
   loanAmount: 500000,
   annualRate: 10.5,
   tenure: 5,
-  tenureUnit: 'years', // 'years' | 'months'
+  tenureUnit: 'years',
 };
 
-export const MAX_SAFE_LOAN_AMOUNT = 1000000000; // ₹100 Crore
-export const MAX_SAFE_MONTHS = 480; // 40 Years
-export const MAX_SAFE_RATE = 60; // 60% p.a.
+export const MAX_SAFE_LOAN_AMOUNT = 1000000000;
+export const MAX_SAFE_MONTHS = 480;
+export const MAX_SAFE_RATE = 60;
 
 export function calculateEMI({
   loanAmount,
@@ -85,7 +78,6 @@ export function calculateEMI({
   const totalPaymentRaw = r === 0 ? P : emiRaw * n;
   const totalInterestRaw = Math.max(0, totalPaymentRaw - P);
 
-  // Build month-by-month and calendar-year amortization schedules
   let remainingBalance = P;
   const monthlySchedule = [];
   const yearlyMap = new Map();

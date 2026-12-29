@@ -1,20 +1,5 @@
-/**
- * Bank & Financial Partners Data
- *
- * COMPLIANCE RULE:
- * Display specific partner bank/NBFC logos ONLY when partnerships are officially verified.
- * Do not invent or fabricate bank partnerships.
- */
-
 export const VERIFIED_PARTNERS = [
-  // Add verified partner objects here ONLY after formal institutional verification:
-  // {
-  //   id: 'example-bank',
-  //   name: 'Verified Institution Name',
-  //   category: 'Scheduled Commercial Bank',
-  //   logo: '/images/partners/example-bank.webp',
-  //   description: 'Verified institutional partner description.',
-  // }
+
 ];
 
 export const LENDING_INSTITUTION_CATEGORIES = [

@@ -1,6 +1,3 @@
-/**
- * Center-Aligned Section Heading (Design & Alignment Rule #16)
- */
 export default function SectionHeading({
   badge,
   title,

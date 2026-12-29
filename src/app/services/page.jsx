@@ -37,7 +37,7 @@ export default function ServicesPage() {
           buildFAQSchema(ALL_FAQS.slice(0, 6)),
         ]}
       />
-      {/* Hero Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="Loan Services Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -58,7 +58,6 @@ export default function ServicesPage() {
         curveFill="#F8FAFC"
       />
 
-      {/* Main Filterable Catalog */}
       <section className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -70,7 +69,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Complementary Credit & Protection Advisory (Preserving Credit Card, Overdraft & Insurance from reference) */}
       <section className="py-16 sm:py-20 bg-white border-t border-slate-200/70">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -120,7 +118,6 @@ export default function ServicesPage() {
 
       <HowItWorksSection />
 
-      {/* Services FAQs */}
       <section className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading

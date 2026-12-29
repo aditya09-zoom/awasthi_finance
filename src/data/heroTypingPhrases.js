@@ -1,11 +1,3 @@
-/**
- * Page-Specific Hero TextType Phrases — AWASTHI FINANCE
- *
- * Every page receives distinct, SEO-relevant, brand-aligned phrases.
- * The first phrase in every array is also rendered statically on SSR and when
- * `prefers-reduced-motion: reduce` is enabled.
- */
-
 export const HERO_TYPING_PHRASES = {
   home: [
     'Your Trusted Finance Partner',

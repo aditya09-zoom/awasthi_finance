@@ -2,15 +2,6 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 
-/**
- * Accessible Directional Scroll-Reveal Wrapper respecting `prefers-reduced-motion`.
- *
- * Directions:
- * - 'up' (default): subtle fade + upward glide (headings, centered content, cards)
- * - 'left': slide in from left (left-column content)
- * - 'right': slide in from right (right-column content)
- * - 'none': pure fade (optional scale)
- */
 export default function Reveal({
   children,
   delay = 0,

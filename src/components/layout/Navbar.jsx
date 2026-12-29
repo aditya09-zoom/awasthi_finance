@@ -22,7 +22,7 @@ import MobileMenu from '@/components/layout/MobileMenu';
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null); // 'loans' | 'calculators' | null
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef(null);
 
@@ -35,7 +35,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close dropdown on route change or Escape / outside click
   useEffect(() => {
     setOpenDropdown(null);
   }, [pathname]);
@@ -75,7 +74,7 @@ export default function Navbar() {
       >
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            {/* Left: Brand Logo */}
+
             <Link
               href="/"
               className="inline-flex items-center shrink-0 py-1"
@@ -91,7 +90,6 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* Center: Desktop Primary Navigation */}
             <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 xl:gap-2">
               {MAIN_NAV_LINKS.map((item) => {
                 if (item.hasMegaDropdown) {
@@ -310,7 +308,6 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Right: Contact & Apply CTAs + Mobile Hamburger */}
             <div className="flex items-center gap-2.5">
               <Link
                 href="/contact"

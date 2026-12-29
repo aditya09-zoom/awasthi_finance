@@ -24,15 +24,13 @@ export default function MobileMenu({ isOpen, onClose }) {
   const [calcsExpanded, setCalcsExpanded] = useState(false);
   const [phoneHint, setPhoneHint] = useState(false);
 
-  // Close drawer on route change
   useEffect(() => {
     if (isOpen) {
       onClose();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [pathname]);
 
-  // Lock body scroll & handle Escape key when open
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -75,7 +73,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             transition={{ type: 'tween', duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0B1224] text-white border-l border-gold/30 z-50 shadow-2xl flex flex-col overflow-hidden lg:hidden"
           >
-            {/* Subtle Ambient Navy & Gold Glow */}
+
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold/15 blur-3xl"
@@ -85,7 +83,6 @@ export default function MobileMenu({ isOpen, onClose }) {
               className="pointer-events-none absolute bottom-24 -left-16 w-48 h-48 rounded-full bg-navy-light/60 blur-3xl"
             />
 
-            {/* Top Drawer Header with Brand Logo Pill */}
             <div className="relative z-10 flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#07122B]/80">
               <Link
                 href="/"
@@ -110,12 +107,10 @@ export default function MobileMenu({ isOpen, onClose }) {
               </button>
             </div>
 
-            {/* Scrollable Links */}
             <nav aria-label="Mobile Primary" className="relative z-10 flex-1 overflow-y-auto px-5 py-5 space-y-2">
               <MobileNavLink href="/" currentPath={pathname} label="Home" />
               <MobileNavLink href="/about" currentPath={pathname} label="About Us" />
 
-              {/* Loan Services Disclosure */}
               <div className="border border-white/10 rounded-xl overflow-hidden bg-white/[0.04]">
                 <button
                   type="button"
@@ -171,7 +166,6 @@ export default function MobileMenu({ isOpen, onClose }) {
                 )}
               </div>
 
-              {/* Calculators Disclosure */}
               <div className="border border-white/10 rounded-xl overflow-hidden bg-white/[0.04]">
                 <button
                   type="button"
@@ -220,7 +214,6 @@ export default function MobileMenu({ isOpen, onClose }) {
               <MobileNavLink href="/contact" currentPath={pathname} label="Contact Us" />
             </nav>
 
-            {/* Drawer Footer CTAs */}
             <div className="relative z-10 p-5 border-t border-white/10 bg-[#07122B]/95 space-y-2.5">
               {phoneHint && (
                 <p role="status" className="text-xs text-gold-light bg-white/[0.08] border border-gold/40 rounded-lg p-2.5">

@@ -63,7 +63,7 @@ export default function AboutPage() {
           pageType: 'AboutPage',
         })}
       />
-      {/* Hero Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="About AWASTHI FINANCE Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -94,7 +94,6 @@ export default function AboutPage() {
         </div>
       </PageHeroShell>
 
-      {/* Mission & Story */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -146,7 +145,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Core Values */}
       <section className="py-16 sm:py-20 bg-surface border-t border-slate-200/70">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading

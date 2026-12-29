@@ -44,7 +44,7 @@ export default function OverdraftCalculator() {
   const [utilizedInput, setUtilizedInput] = useState(String(OVERDRAFT_DEFAULTS.amountUtilized));
   const [rateInput, setRateInput] = useState(String(OVERDRAFT_DEFAULTS.annualRate));
   const [durationInput, setDurationInput] = useState(String(OVERDRAFT_DEFAULTS.duration));
-  const [durationUnit, setDurationUnit] = useState('days'); // 'days' | 'months'
+  const [durationUnit, setDurationUnit] = useState('days');
   const [scenario, setScenario] = useState(OVERDRAFT_DEFAULTS.scenario);
   const [startMonthIndex, setStartMonthIndex] = useState(initialDate.month);
   const [startYear, setStartYear] = useState(initialDate.year);
@@ -60,7 +60,6 @@ export default function OverdraftCalculator() {
     [initialDate.year]
   );
 
-  // Keep utilized slider cap dynamically synced with overdraft limit (matching verified reference logic)
   const numericLimit = Math.max(100000, Number(limitInput) || 100000);
 
   const handleLimitChange = (nextVal) => {
@@ -145,7 +144,7 @@ export default function OverdraftCalculator() {
   return (
     <div className="space-y-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Overdraft Inputs */}
+
         <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 space-y-7">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
@@ -170,7 +169,6 @@ export default function OverdraftCalculator() {
             </button>
           </div>
 
-          {/* 1. Sanctioned Overdraft Limit */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="od-limit" className="text-sm font-semibold text-navy">
@@ -213,7 +211,6 @@ export default function OverdraftCalculator() {
             </div>
           </div>
 
-          {/* 2. Repayment / Utilization Pattern Selector */}
           <div className="space-y-2">
             <label htmlFor="od-scenario" className="block text-sm font-semibold text-navy">
               Applicable Utilization &amp; Repayment Scenario
@@ -235,10 +232,9 @@ export default function OverdraftCalculator() {
             </p>
           </div>
 
-          {/* Standard Single Draw Mode vs Custom Multi-Tranche Mode */}
           {scenario !== 'custom_tranches' ? (
             <>
-              {/* Amount Utilized */}
+
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="od-utilized" className="text-sm font-semibold text-navy">
@@ -283,7 +279,6 @@ export default function OverdraftCalculator() {
                 </div>
               </div>
 
-              {/* Duration of Utilization */}
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
@@ -367,7 +362,7 @@ export default function OverdraftCalculator() {
               </div>
             </>
           ) : (
-            /* Custom Variable Utilization Tranches Editor */
+
             <div className="space-y-3 bg-surface p-4 rounded-2xl border border-slate-200">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold text-navy">Variable Utilization Periods</p>
@@ -459,7 +454,6 @@ export default function OverdraftCalculator() {
             </div>
           )}
 
-          {/* 4. Annual Interest Rate */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="od-rate" className="text-sm font-semibold text-navy">
@@ -502,7 +496,6 @@ export default function OverdraftCalculator() {
             </div>
           </div>
 
-          {/* 5. Start Month / Year */}
           <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="od-start-month" className="block text-xs font-semibold text-slatepro mb-1.5">
@@ -557,7 +550,6 @@ export default function OverdraftCalculator() {
           )}
         </div>
 
-        {/* Right: Overdraft Interest Summary & Limit Breakdown */}
         <div className="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-card-hover border border-gold/30 space-y-6">
           <div className="text-center pb-5 border-b border-white/10">
             <p className="text-xs font-bold uppercase tracking-widest text-gold mb-2">
@@ -576,7 +568,6 @@ export default function OverdraftCalculator() {
             </p>
           </div>
 
-          {/* Limit Utilization Donut Chart */}
           <figure aria-label="Overdraft limit utilization breakdown chart">
             <div className="h-48 w-full">
               {result.isValid ? (
@@ -622,7 +613,6 @@ export default function OverdraftCalculator() {
             </figcaption>
           </figure>
 
-          {/* Key Overdraft Metrics */}
           <div className="space-y-2.5 text-sm">
             <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/5 border border-white/10">
               <span className="text-slate-300">Day-1 / Base Daily Interest</span>
@@ -675,7 +665,6 @@ export default function OverdraftCalculator() {
         </div>
       </div>
 
-      {/* Transparent Calculation Assumptions Panel (Section 9 Requirement) */}
       <div className="bg-gold-muted/60 rounded-3xl p-6 sm:p-7 border border-gold/40 flex items-start gap-4">
         <Info className="w-6 h-6 text-navy shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-2 text-xs sm:text-sm text-navy">
@@ -697,7 +686,6 @@ export default function OverdraftCalculator() {
         </div>
       </div>
 
-      {/* Daily Utilization & Cumulative Interest Chart + Day-by-Day Table */}
       {result.isValid && result.dailySchedule.length > 0 && (
         <div className="space-y-10">
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90">

@@ -12,10 +12,6 @@ import {
 import { buildLoanBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { getRelatedPages, getRelatedGuides } from '@/lib/seo/internalLinks';
 
-/**
- * Server Component wrapper for all 8 dedicated loan pages:
- * Emits SSR Service + FAQPage + WebPage + BreadcrumbList JSON-LD and silo internal links.
- */
 export default function LoanPageShell({ service }) {
   const breadcrumbs = buildLoanBreadcrumbs(service);
   const relatedPages = getRelatedPages(service.href);

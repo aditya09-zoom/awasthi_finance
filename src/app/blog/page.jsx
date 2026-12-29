@@ -29,7 +29,6 @@ export default function BlogListingPage() {
         ]}
       />
 
-      {/* Minimal, Premium Hero Matching Homepage Design */}
       <PageHeroShell
         ariaLabel="AWASTHI FINANCE Blog Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -51,7 +50,6 @@ export default function BlogListingPage() {
         compact
       />
 
-      {/* Clean Blog Listing — Zero Filters, Zero Search, Zero Sidebar */}
       <section className="py-10 sm:py-16 lg:py-20 bg-surface">
         <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
           <BlogListingClient posts={posts} />

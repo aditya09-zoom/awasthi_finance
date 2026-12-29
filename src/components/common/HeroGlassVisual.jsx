@@ -13,11 +13,6 @@ const CARD_SLOTS = [
 
 const DEFAULT_GLOWS = ['bg-gold/25', 'bg-sky-400/25', 'bg-rose-400/20'];
 
-/**
- * Right-column visual for `PageHeroShell`, styled directly after the homepage hero:
- * - `media`: wraps an existing page hero image inside the tilted frosted glass showcase frame.
- * - `cards`: renders an interactive fanned glassmorphic card deck matching `HeroSection`.
- */
 export default function HeroGlassVisual({ media = null, cards = [] }) {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -30,7 +25,7 @@ export default function HeroGlassVisual({ media = null, cards = [] }) {
         transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         className="relative flex items-center justify-center w-full max-w-[33rem] mx-auto py-3"
       >
-        {/* Soft Ambient Glow Orbs Matching Homepage Hero */}
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-2 right-6 w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-amber-500/30 blur-2xl"
@@ -40,13 +35,11 @@ export default function HeroGlassVisual({ media = null, cards = [] }) {
           className="pointer-events-none absolute -bottom-2 left-4 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-sky-400/25 blur-2xl"
         />
 
-        {/* Tilted Frosted Backplate Echoing Homepage Stacked Deck */}
         <div
           aria-hidden="true"
           className="hidden sm:block absolute inset-x-4 inset-y-4 rounded-2xl bg-[#101A33]/60 border border-white/15 backdrop-blur-md rotate-[3deg] translate-x-2 translate-y-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.65)]"
         />
 
-        {/* Main Glass Showcase Frame */}
         <div className="relative z-10 w-full rounded-2xl bg-[#0F182F]/80 border border-white/25 backdrop-blur-xl p-2 sm:p-2.5 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.75)] -rotate-1 hover:rotate-0 transition-transform duration-300">
           <div className="rounded-xl overflow-hidden bg-navy-dark">
             <ImageSkeleton
@@ -100,7 +93,7 @@ export default function HeroGlassVisual({ media = null, cards = [] }) {
         aria-roledescription="carousel"
         aria-label="Key highlights"
       >
-        {/* Ambient Glow Orbs Behind Frosted Rear Cards */}
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[18%] right-[24%] w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-amber-500/35 blur-2xl"

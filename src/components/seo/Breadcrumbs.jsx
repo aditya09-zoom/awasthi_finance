@@ -3,9 +3,6 @@ import { ChevronRight } from 'lucide-react';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
-/**
- * Accessible Breadcrumb Navigation + Paired BreadcrumbList JSON-LD
- */
 export default function Breadcrumbs({ items = [], light = false, className = '' }) {
   if (!items || items.length < 2) return null;
 

@@ -32,7 +32,7 @@ export default function PartnersPage() {
           description: metadata.description,
         })}
       />
-      {/* Hero Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="Bank and Financial Institution Facilitation Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -53,7 +53,6 @@ export default function PartnersPage() {
         curveFill="#F8FAFC"
       />
 
-      {/* Verified Partner Logos (Only shown if verified logos are populated) OR Institutional Categories */}
       <section className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {VERIFIED_PARTNERS.length > 0 && (
@@ -122,7 +121,6 @@ export default function PartnersPage() {
             </CardGrid>
           </div>
 
-          {/* Transparent Facilitator Disclosure */}
           <BorderBeamCard
             duration={9.5}
             borderWidth={1.5}

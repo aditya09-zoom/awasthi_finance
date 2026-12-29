@@ -5,10 +5,6 @@ import Button from '@/components/common/Button';
 import CardGrid from '@/components/common/CardGrid';
 import { CORE_LOAN_SERVICES } from '@/data/services';
 
-/**
- * Homepage Loan Services Section (Section 6D)
- * Displays strictly 6 featured loan cards (not every product) + center-aligned View All Services CTA.
- */
 export default function LoanServicesSection() {
   const featuredLoans = CORE_LOAN_SERVICES.filter((s) => s.featuredOnHome).slice(0, 6);
 
@@ -27,7 +23,6 @@ export default function LoanServicesSection() {
           ))}
         </CardGrid>
 
-        {/* Center-Aligned Primary Section CTA */}
         <div className="mt-12 text-center">
           <Button href="/services" variant="navy" size="lg">
             <span>View All Loan Services</span>

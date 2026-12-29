@@ -1,8 +1,3 @@
-/**
- * SEO Silo Architecture & Topical Content Clusters — AWASTHI FINANCE
- * Maps parent pillar pages -> child commercial pages -> utility calculators -> supporting guides.
- */
-
 export const SILO_ARCHITECTURE = [
   {
     id: 'personal-family-silo',

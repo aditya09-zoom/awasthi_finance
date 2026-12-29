@@ -3,13 +3,6 @@ import HeroCurve from '@/components/common/HeroCurve';
 import HeroGlassVisual from '@/components/common/HeroGlassVisual';
 import TextType from '@/components/common/TextType';
 
-/**
- * Unified Hero Shell matching the Homepage Hero (`HeroSection.jsx`) design & layout:
- * - Obsidian-navy `#0B1224` canvas + ambient glow orbs + contained `SplashCursor`
- * - Split 2-column desktop layout (bold left-aligned display headline + gold `TextType`
- *   on left; tilted frosted glass showcase / fanned card deck on right)
- * - Signature layered gold-accented bottom curve (`HeroCurve`)
- */
 export default function PageHeroShell({
   breadcrumbs = null,
   badge = null,
@@ -37,7 +30,7 @@ export default function PageHeroShell({
       aria-label={ariaLabel}
       className={`relative bg-[#0B1224] text-white overflow-hidden ${paddingClass}`}
     >
-      {/* Shared Obsidian-Navy Ambient Glows + Contained Navy/Gold Fluid Cursor */}
+
       <HeroSplashLayer>
         <div className="absolute -top-32 right-[18%] w-[26rem] h-[26rem] rounded-full bg-navy-light/55 blur-3xl" />
         <div className="absolute -bottom-28 -left-20 w-[22rem] h-[22rem] rounded-full bg-gold/10 blur-3xl" />
@@ -51,7 +44,7 @@ export default function PageHeroShell({
               : 'max-w-3xl space-y-5'
           }
         >
-          {/* Left Column: Breadcrumbs, Badge, Bold Stacked Headline + TextType, Copy & CTAs */}
+
           <div
             className={`${
               hasVisual ? 'lg:col-span-6' : ''
@@ -111,7 +104,6 @@ export default function PageHeroShell({
             {children && <div className="pt-1 space-y-5">{children}</div>}
           </div>
 
-          {/* Right Column: Tilted Frosted Glass Frame or Fanned Card Deck */}
           {hasVisual && (
             <div className="lg:col-span-6 min-w-0">
               <HeroGlassVisual media={media} cards={cards} />

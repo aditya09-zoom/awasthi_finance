@@ -1,7 +1,3 @@
-/**
- * Contextual Internal Link Map — Eliminates Orphan Pages & Strengthens Silo Authority
- */
-
 export const INTERNAL_LINK_MAP = {
   '/personal-loan': {
     relatedPages: [

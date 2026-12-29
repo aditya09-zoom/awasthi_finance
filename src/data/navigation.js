@@ -1,7 +1,3 @@
-/**
- * Site-wide Navigation Structure (Header, Dropdowns, Mobile Drawer & Footer)
- */
-
 export const LOAN_DROPDOWN_GROUPS = [
   {
     groupTitle: 'Personal & Family Finance',

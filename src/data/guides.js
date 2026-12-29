@@ -1,9 +1,3 @@
-/**
- * Educational Financial Guides — AWASTHI FINANCE
- * Preserves the 4 core guide topics from the reference website (Personal Loan, Home Loan,
- * Car & Used Car Loan, and Loan Against Property) with clean, objective, verified financial education.
- */
-
 export const FINANCIAL_GUIDES = [
   {
     slug: 'personal-loan-planning-guide',

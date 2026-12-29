@@ -2,12 +2,6 @@
 
 import BorderBeam from '@/components/common/BorderBeam';
 
-/**
- * Reusable Card Wrapper with subtle AWASTHI FINANCE Gold Border Beam.
- *
- * Preserves existing card dimensions, hover elevation, shadow transitions,
- * rounded corners, and inner links/buttons (beam layer uses `pointer-events: none`).
- */
 export default function BorderBeamCard({
   as: Component = 'div',
   children,

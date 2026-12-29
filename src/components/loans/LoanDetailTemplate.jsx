@@ -87,44 +87,8 @@ export default function LoanDetailTemplate({ service }) {
           </div>
         </div>
 
-        {/* <div className="flex flex-wrap items-center gap-3">
-          <Button
-            href={`/apply?type=${encodeURIComponent(service.title)}`}
-            variant="gold"
-            size="lg"
-          >
-            <span>Apply for {service.title}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Button>
-          <Button
-            href={getWhatsAppUrl(waProductMessage)}
-            external
-            variant="whatsapp"
-            size="lg"
-          >
-            <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
-            <span>Ask on WhatsApp</span>
-          </Button>
-          <Button
-            href={
-              service.calculatorType === 'overdraft'
-                ? '/overdraft-calculator'
-                : '/emi-calculator'
-            }
-            variant="outlineLight"
-            size="lg"
-          >
-            <Calculator className="w-4 h-4 text-gold" aria-hidden="true" />
-            <span>
-              {service.calculatorType === 'overdraft'
-                ? 'Overdraft Calculator'
-                : 'Calculate EMI'}
-            </span>
-          </Button>
-        </div> */}
       </PageHeroShell>
 
-      {/* Key Highlights & Common Use Cases */}
       <section className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <Reveal>
@@ -151,7 +115,6 @@ export default function LoanDetailTemplate({ service }) {
             </CardGrid>
           </Reveal>
 
-          {/* Common Financial Use Cases */}
           <Reveal>
             <SectionHeading
               badge="Practical Applications"
@@ -206,7 +169,6 @@ export default function LoanDetailTemplate({ service }) {
         </div>
       </section>
 
-      {/* General Eligibility & Documentation Checklist */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white border-y border-slate-200/70">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -217,7 +179,7 @@ export default function LoanDetailTemplate({ service }) {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
-            {/* Eligibility Factors — Left Slide-In */}
+
             <Reveal direction="left" className="lg:col-span-5 flex flex-col">
               <div className="flex-1 bg-navy text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 shadow-card-hover border border-gold/30 flex flex-col justify-between gap-4 min-w-0">
               <div className="space-y-3.5 sm:space-y-4">
@@ -243,7 +205,6 @@ export default function LoanDetailTemplate({ service }) {
               </div>
             </Reveal>
 
-            {/* Required Documents Tabs — Right Slide-In */}
             <Reveal direction="right" delay={0.08} className="lg:col-span-7 flex flex-col">
               <div className="flex-1 bg-surface rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-slate-200/90 flex flex-col justify-between gap-4 sm:gap-5 min-w-0">
               <div className="space-y-3.5 sm:space-y-4">
@@ -314,7 +275,6 @@ export default function LoanDetailTemplate({ service }) {
         </div>
       </section>
 
-      {/* Product FAQs */}
       {service.faqs && service.faqs.length > 0 && (
         <section className="py-16 sm:py-20 bg-surface">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -334,7 +294,6 @@ export default function LoanDetailTemplate({ service }) {
         </section>
       )}
 
-      {/* Related Loan Solutions removed from client template in favor of SSR RelatedPages + RelatedArticles inside LoanPageShell */}
     </div>
   );
 }

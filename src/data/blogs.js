@@ -1,14 +1,3 @@
-/**
- * AWASTHI FINANCE — Published Blog Articles Data Store
- *
- * COMPLIANCE & CONTENT RULES:
- * - Original, responsible, informative financial content only.
- * - Zero invented interest rates, approval guarantees, or fake partner claims.
- * - `author` is omitted (`null`) unless an actual named author is confirmed.
- * - Only articles with `status === 'published'` are rendered publicly and indexed in sitemap.
- * - Every article references a unique non-human 16:9 WebP cover image under `/images/blog/`.
- */
-
 export const BLOG_POSTS = [
   {
     id: 'blog-personal-loan-eligibility',
@@ -1004,27 +993,18 @@ export const BLOG_POSTS = [
   },
 ];
 
-/**
- * Returns strictly published blog posts ordered newest-first.
- */
 export function getPublishedBlogs() {
   return BLOG_POSTS.filter((post) => post.status === 'published').sort(
     (a, b) => new Date(b.publishedDate) - new Date(a.publishedDate)
   );
 }
 
-/**
- * Finds a single published blog post by URL slug.
- */
 export function getBlogBySlug(slug) {
   return BLOG_POSTS.find(
     (post) => post.slug === slug && post.status === 'published'
   );
 }
 
-/**
- * Returns up to `count` unique, relevant recommended articles excluding the current post.
- */
 export function getRecommendedBlogs(currentPost, count = 3) {
   if (!currentPost) return [];
   const published = getPublishedBlogs().filter(
@@ -1034,7 +1014,6 @@ export function getRecommendedBlogs(currentPost, count = 3) {
   const picked = [];
   const usedIds = new Set();
 
-  // 1. Curated relatedBlogIds in priority order
   for (const relId of currentPost.relatedBlogIds || []) {
     const match = published.find((p) => p.id === relId && !usedIds.has(p.id));
     if (match) {
@@ -1044,7 +1023,6 @@ export function getRecommendedBlogs(currentPost, count = 3) {
     if (picked.length >= count) return picked;
   }
 
-  // 2. Fallback to same section
   for (const candidate of published) {
     if (candidate.section === currentPost.section && !usedIds.has(candidate.id)) {
       picked.push(candidate);
@@ -1053,7 +1031,6 @@ export function getRecommendedBlogs(currentPost, count = 3) {
     if (picked.length >= count) return picked;
   }
 
-  // 3. Final fallback to latest published
   for (const candidate of published) {
     if (!usedIds.has(candidate.id)) {
       picked.push(candidate);
@@ -1065,9 +1042,6 @@ export function getRecommendedBlogs(currentPost, count = 3) {
   return picked;
 }
 
-/**
- * Returns adjacent previous / next published articles for reading continuity.
- */
 export function getAdjacentBlogs(currentPost) {
   const published = getPublishedBlogs();
   const idx = published.findIndex((p) => p.id === currentPost.id);
@@ -1078,9 +1052,6 @@ export function getAdjacentBlogs(currentPost) {
   };
 }
 
-/**
- * Human-readable published date formatter (e.g., "27 December 2026").
- */
 export function formatBlogDate(isoDate) {
   if (!isoDate) return '';
   const dt = new Date(`${isoDate}T00:00:00Z`);
@@ -1093,9 +1064,6 @@ export function formatBlogDate(isoDate) {
   }).format(dt);
 }
 
-/**
- * Compact date formatter for tight mobile grid cards (e.g., "27 Dec").
- */
 export function formatBlogDateShort(isoDate) {
   if (!isoDate) return '';
   const dt = new Date(`${isoDate}T00:00:00Z`);

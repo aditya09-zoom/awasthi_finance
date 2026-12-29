@@ -24,7 +24,7 @@ export default function BlogCard({
           wideOnMobile ? 'flex-row md:flex-col' : 'flex-col'
         }`}
       >
-      {/* Topic-Specific Cover Image */}
+
       <Link
         href={`/blog/${post.slug}`}
         tabIndex={-1}
@@ -51,9 +51,8 @@ export default function BlogCard({
         />
       </Link>
 
-      {/* Card Content */}
       <div className="min-w-0 p-3 sm:p-5 lg:p-6 flex flex-col flex-1">
-        {/* Compact Single-Line Meta Row on Mobile */}
+
         <div className="flex items-center gap-x-2 sm:gap-x-3 text-[10px] sm:text-xs font-medium text-slatepro mb-1.5 sm:mb-2.5 whitespace-nowrap overflow-hidden">
           <span className="inline-flex items-center gap-1 shrink-0">
             <Calendar
@@ -78,7 +77,6 @@ export default function BlogCard({
           </span>
         </div>
 
-        {/* Aligned Title */}
         <h2
           className={`font-heading font-bold text-navy group-hover:text-navy-light leading-[1.3] sm:leading-snug line-clamp-2 sm:line-clamp-3 ${
             wideOnMobile
@@ -94,12 +92,10 @@ export default function BlogCard({
           </Link>
         </h2>
 
-        {/* Compact Excerpt */}
         <p className="text-[11px] sm:text-sm text-slatepro leading-[1.45] sm:leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-2 sm:line-clamp-3 flex-1 break-words">
           {post.excerpt}
         </p>
 
-        {/* Baseline-Aligned Read More Footer */}
         <div className="mt-2.5 sm:mt-5 pt-2 sm:pt-4 border-t border-slate-100">
           <Link
             href={`/blog/${post.slug}`}

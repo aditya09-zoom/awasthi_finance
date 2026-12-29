@@ -1,8 +1,3 @@
-/**
- * Centralized Unique Page Metadata Registry — AWASTHI FINANCE
- * Every indexable HTML route owns a unique title, description, canonical path, and OG image.
- */
-
 export const PAGE_METADATA = {
   '/': {
     title: 'AWASTHI FINANCE | Trusted Finance Partner — Loans, EMI & Overdraft Advisory',

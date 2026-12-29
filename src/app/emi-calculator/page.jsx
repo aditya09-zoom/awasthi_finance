@@ -30,7 +30,7 @@ export default function EMICalculatorPage() {
           image: '/images/services/emi-calculator.webp',
         })}
       />
-      {/* Header Banner Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="Loan EMI Calculator Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -60,14 +60,12 @@ export default function EMICalculatorPage() {
         </Link>
       </PageHeroShell>
 
-      {/* Interactive Calculator */}
       <section className="py-12 sm:py-16 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <EMICalculator />
         </div>
       </section>
 
-      {/* Formula & Methodology Explanation */}
       <section className="py-16 bg-white border-t border-slate-200/70">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading

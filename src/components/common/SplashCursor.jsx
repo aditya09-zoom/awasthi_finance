@@ -2,13 +2,12 @@
 
 import { memo, useEffect, useRef } from 'react';
 
-// AWASTHI FINANCE approved Navy & Gold palette (linear-ish subtle intensities)
 const BRAND_PALETTE = [
-  { r: 0.831, g: 0.686, b: 0.216 }, // Premium Gold #D4AF37
-  { r: 0.953, g: 0.89, b: 0.675 }, // Soft Champagne Gold #F3E3AC
-  { r: 0.145, g: 0.29, b: 0.56 }, // Royal Navy Highlight #254A8F
-  { r: 0.71, g: 0.573, b: 0.149 }, // Antique Gold #B59226
-  { r: 0.075, g: 0.165, b: 0.361 }, // Navy Light #132A5C
+  { r: 0.831, g: 0.686, b: 0.216 },
+  { r: 0.953, g: 0.89, b: 0.675 },
+  { r: 0.145, g: 0.29, b: 0.56 },
+  { r: 0.71, g: 0.573, b: 0.149 },
+  { r: 0.075, g: 0.165, b: 0.361 },
 ];
 
 const QUALITY_MAP = {
@@ -47,17 +46,6 @@ function hsvToRgb(h, s, v) {
   }
 }
 
-/**
- * Interactive WebGL Navier-Stokes fluid cursor effect (`SplashCursor`).
- *
- * Designed for safe Next.js App Router integration:
- * - Hydration-safe: initializes WebGL strictly inside `useEffect`.
- * - Section-contained when `contained={true}` (or `containerRef` provided):
- *   listens only inside the target section and renders behind content with `pointer-events: none`.
- * - Brand-safe when `rainbow={false}`: uses subtle AWASTHI FINANCE navy & gold hues.
- * - Respects `prefers-reduced-motion` and avoids intercepting touch scrolling.
- * - Cleans up all listeners, RAF handles, and GPU resources on unmount.
- */
 function SplashCursor({
   rainbow = false,
   size = 1,
@@ -82,11 +70,9 @@ function SplashCursor({
     const canvas = canvasRef.current;
     if (!canvas || typeof window === 'undefined') return;
 
-    // Respect prefers-reduced-motion strictly
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     if (motionQuery?.matches) return;
 
-    // Resolve target element for pointer listeners
     const targetEl =
       contained && containerRef?.current
         ? containerRef.current
@@ -98,7 +84,6 @@ function SplashCursor({
 
     const qualityCfg = QUALITY_MAP[quality] || QUALITY_MAP.high;
 
-    // Configure simulation parameters (restrained & refined for finance brand)
     const config = {
       SIM_RESOLUTION: qualityCfg.sim,
       DYE_RESOLUTION: qualityCfg.dye,
@@ -221,7 +206,6 @@ function SplashCursor({
       config.SHADING = false;
     }
 
-    // Track created GPU resources for clean resize & unmount disposal
     let fboTextures = [];
     let fboHandles = [];
     const shaders = [];
@@ -557,7 +541,6 @@ function SplashCursor({
       return;
     }
 
-    // Full-screen quad setup
     const quadBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
@@ -766,13 +749,11 @@ function SplashCursor({
     const stepSimulation = (dt) => {
       gl.disable(gl.BLEND);
 
-      // Curl
       curlProgram.bind();
       gl.uniform2f(curlProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(curlProgram.uniforms.uVelocity, velocity.read.attach(0));
       blit(curlFBO);
 
-      // Vorticity confinement
       vorticityProgram.bind();
       gl.uniform2f(vorticityProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(vorticityProgram.uniforms.uVelocity, velocity.read.attach(0));
@@ -782,20 +763,17 @@ function SplashCursor({
       blit(velocity.write);
       velocity.swap();
 
-      // Divergence
       divergenceProgram.bind();
       gl.uniform2f(divergenceProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(divergenceProgram.uniforms.uVelocity, velocity.read.attach(0));
       blit(divergence);
 
-      // Pressure clear
       clearProgram.bind();
       gl.uniform1i(clearProgram.uniforms.uTexture, pressure.read.attach(0));
       gl.uniform1f(clearProgram.uniforms.value, config.PRESSURE);
       blit(pressure.write);
       pressure.swap();
 
-      // Jacobi pressure solver
       pressureProgram.bind();
       gl.uniform2f(pressureProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(pressureProgram.uniforms.uDivergence, divergence.attach(0));
@@ -805,7 +783,6 @@ function SplashCursor({
         pressure.swap();
       }
 
-      // Gradient subtract
       gradientSubtractProgram.bind();
       gl.uniform2f(
         gradientSubtractProgram.uniforms.texelSize,
@@ -817,7 +794,6 @@ function SplashCursor({
       blit(velocity.write);
       velocity.swap();
 
-      // Velocity advection
       advectionProgram.bind();
       gl.uniform2f(advectionProgram.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(advectionProgram.uniforms.uVelocity, velocity.read.attach(0));
@@ -827,7 +803,6 @@ function SplashCursor({
       blit(velocity.write);
       velocity.swap();
 
-      // Dye advection
       gl.uniform1i(advectionProgram.uniforms.uVelocity, velocity.read.attach(0));
       gl.uniform1i(advectionProgram.uniforms.uSource, dye.read.attach(1));
       gl.uniform1f(advectionProgram.uniforms.dissipation, config.DENSITY_DISSIPATION);
@@ -873,7 +848,7 @@ function SplashCursor({
     };
 
     const handlePointerMove = (e) => {
-      // Never interfere with touch scrolling
+
       if (e.pointerType === 'touch') return;
       const pt = getRelativePoint(e.clientX, e.clientY);
       if (!pt) {
@@ -908,7 +883,7 @@ function SplashCursor({
 
     const handlePointerDown = (e) => {
       if (!clickSplash) return;
-      // Avoid interfering with touch tap scrolling; only gentle splash on non-touch or quick clicks
+
       if (e.pointerType === 'touch') return;
       const pt = getRelativePoint(e.clientX, e.clientY);
       if (!pt) return;
@@ -937,7 +912,6 @@ function SplashCursor({
       window.addEventListener('resize', handleResize, { passive: true });
     }
 
-    // Optional restrained introductory navy-and-gold sweep across hero background
     if (intro) {
       const goldIntro = {
         r: BRAND_PALETTE[0].r * config.DYE_STRENGTH * 1.1,
@@ -1006,7 +980,6 @@ function SplashCursor({
         window.removeEventListener('resize', handleResize);
       }
 
-      // Clean up GPU allocations
       disposeFramebuffers();
       programs.forEach((p) => gl.deleteProgram(p.program));
       shaders.forEach((s) => gl.deleteShader(s));

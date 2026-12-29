@@ -72,7 +72,7 @@ export default function Footer() {
     <footer className="bg-navy text-white border-t-4 border-gold pb-24 md:pb-0">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Column 1: Brand Logo & Advisory Description */}
+
           <div className="lg:col-span-4 space-y-5">
             <Link
               href="/"
@@ -92,9 +92,6 @@ export default function Footer() {
               <strong className="text-white font-semibold">AWASTHI FINANCE</strong> is your dedicated financial guidance and loan facilitation partner—helping individuals, families, and enterprises explore structured personal, housing, vehicle, education, and commercial credit solutions with complete clarity.
             </p>
 
-            
-
-            {/* Social Media Icons with Official Brand Colors */}
             <div className="pt-1">
               <p className="text-xs font-bold uppercase tracking-wider text-gold mb-3">
                 Connect With Us
@@ -139,7 +136,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
             <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-4">
               Quick Links
@@ -157,8 +153,6 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-
-          {/* Column 3: Loan Services */}
           <div className="lg:col-span-3">
             <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-4">
               Loan Services
@@ -176,8 +170,6 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-
-          {/* Column 4: Calculators & Direct Contact */}
           <div className="lg:col-span-3 space-y-6">
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-4">
@@ -197,7 +189,6 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-
             <div>
               <h2 className="text-sm font-bold uppercase tracking-wider text-gold mb-3">
                 Contact & Consultation
@@ -223,8 +214,6 @@ export default function Footer() {
                   </p>
                 )}
               </div>
-
-              
               {phoneInfoVisible && !hasConfiguredPhone() && (
                 <p role="status" className="text-xs text-gold-light mt-2 leading-snug">
                   Set official business phone in <code>src/data/contact.js</code> or reach us via the{' '}
@@ -237,8 +226,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
-        {/* Bottom Copyright & Legal Links */}
         <div className="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs text-slate-300 text-center sm:text-left">
           <p>© {currentYear} AWASTHI FINANCE. All rights reserved.</p>
           <p>

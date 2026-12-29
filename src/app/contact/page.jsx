@@ -37,7 +37,7 @@ export default function ContactPage() {
           pageType: 'ContactPage',
         })}
       />
-      {/* Hero Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="Contact AWASTHI FINANCE Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -58,11 +58,10 @@ export default function ContactPage() {
         curveFill="#F8FAFC"
       />
 
-      {/* Form + Direct Channels */}
       <section id="direct-connect" className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Info Cards */}
+
             <Reveal direction="left" className="lg:col-span-5 space-y-6">
               <div className="bg-navy text-white rounded-3xl p-7 sm:p-8 shadow-card-hover border border-gold/30 space-y-6">
                 <div>
@@ -145,7 +144,6 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            {/* Right Validated Form */}
             <Reveal direction="right" delay={0.08} className="lg:col-span-7">
               <ContactEnquiryForm
                 heading="Send a Loan or Consultation Enquiry"
@@ -156,7 +154,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact FAQs */}
       <section className="py-16 sm:py-20 bg-white border-t border-slate-200/70">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading

@@ -6,10 +6,6 @@ import { FileText, X } from 'lucide-react';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { getWhatsAppUrl, getCallHref, hasConfiguredPhone } from '@/data/contact';
 
-/**
- * Mobile-Only Sticky Bottom CTA Bar (Section 12)
- * Exactly 3 equal-width buttons: 1. Call Now | 2. WhatsApp | 3. Apply Now
- */
 export default function StickyBottomBar() {
   const [showPhoneToast, setShowPhoneToast] = useState(false);
 
@@ -42,7 +38,7 @@ export default function StickyBottomBar() {
         aria-label="Mobile quick actions"
         className="grid grid-cols-3 gap-2 px-3 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
       >
-        {/* 1. Call Now */}
+
         <a
           href={getCallHref()}
           onClick={(e) => {
@@ -57,7 +53,6 @@ export default function StickyBottomBar() {
           <span>Call Now</span>
         </a>
 
-        {/* 2. WhatsApp */}
         <a
           href={getWhatsAppUrl()}
           target="_blank"
@@ -68,7 +63,6 @@ export default function StickyBottomBar() {
           <span>WhatsApp</span>
         </a>
 
-        {/* 3. Apply Now */}
         <Link
           href="/apply"
           className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2.5 rounded-xl bg-gold text-navy font-bold text-xs shadow-gold active:scale-[0.98] transition-transform"

@@ -19,7 +19,7 @@ export default function LoanCard({ service, index = 0 }) {
       whileHover={prefersReducedMotion ? undefined : { y: -6 }}
       className="af-border-beam-card group relative cursor-pointer bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-card hover:shadow-card-hover hover:border-gold/50 transition-[box-shadow,border-color] duration-300 flex flex-col overflow-hidden h-full"
     >
-      {/* Card Image with Skeleton & Subtle Hover Zoom */}
+
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <ImageSkeleton
           src={service.image}
@@ -36,7 +36,6 @@ export default function LoanCard({ service, index = 0 }) {
         </span>
       </div>
 
-      {/* Card Body */}
       <div className="p-3.5 sm:p-6 lg:p-7 flex flex-col flex-1">
         <h3 className="font-heading text-sm sm:text-xl font-bold text-navy group-hover:text-navy-light transition-colors leading-snug">
           {service.title}

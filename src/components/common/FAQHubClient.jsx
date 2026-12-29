@@ -10,7 +10,6 @@ export default function FAQHubClient() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [query, setQuery] = useState('');
 
-  // Combine general FAQs + product-specific FAQs into a comprehensive directory
   const combinedFaqs = useMemo(() => {
     const productFaqs = CORE_LOAN_SERVICES.flatMap((srv) =>
       (srv.faqs || []).map((f, i) => ({
@@ -44,7 +43,7 @@ export default function FAQHubClient() {
 
   return (
     <div className="space-y-8">
-      {/* Search Input */}
+
       <div className="max-w-xl mx-auto">
         <label htmlFor="faq-search" className="sr-only">
           Search frequently asked questions
@@ -65,7 +64,6 @@ export default function FAQHubClient() {
         </div>
       </div>
 
-      {/* Category Filter Pills */}
       <div
         role="group"
         aria-label="Filter FAQs by topic"
@@ -91,7 +89,6 @@ export default function FAQHubClient() {
         })}
       </div>
 
-      {/* Results */}
       {filteredFaqs.length > 0 ? (
         <FAQAccordion items={filteredFaqs} />
       ) : (

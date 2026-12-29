@@ -23,7 +23,7 @@ export default function ApplyPageClient() {
 
   return (
     <div>
-      {/* Hero Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="Start Loan Enquiry Hero"
         badge="Guided Loan Enquiry"

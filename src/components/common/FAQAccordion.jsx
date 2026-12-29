@@ -4,9 +4,6 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-/**
- * Accessible FAQ Accordion (Modern Web Guidance compliant: Heading wraps <button aria-expanded>)
- */
 export default function FAQAccordion({ items = [], headingLevel = 'h3' }) {
   const [openId, setOpenId] = useState(items[0]?.id || items[0]?.question || null);
   const prefersReducedMotion = useReducedMotion();

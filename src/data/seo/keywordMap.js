@@ -1,13 +1,3 @@
-/**
- * Page-Wise Keyword Mapping — AWASTHI FINANCE
- *
- * NOTE: Live Google Search Console / Keyword Planner volume & difficulty data
- * is not connected. All keywords below are PROPOSED TARGETS aligned to actual
- * AWASTHI FINANCE pages and search intent — zero fabricated search volumes or rankings.
- *
- * Cannibalization Rule: Each indexable page owns ONE distinct primary topic.
- */
-
 export const KEYWORD_MAP = {
   '/': {
     primaryKeyword: 'trusted finance partner loan advisory',

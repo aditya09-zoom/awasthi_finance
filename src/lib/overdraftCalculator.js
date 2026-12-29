@@ -1,15 +1,3 @@
-/**
- * Daily-Interest Overdraft Calculator Engine
- * Core Formula: Daily Interest = (Outstanding Balance * Annual Interest Rate) / (100 * 365)
- * Total Interest = Sum of daily interest over utilization period.
- *
- * Supports:
- * 1. 'constant' - Constant utilization throughout the period (No daily principal repayment)
- * 2. 'partial_2pct' - Balance reduces by 2% of initial utilization daily (Fast Credit verified scenario)
- * 3. 'equal_daily' - Balance reduces in equal daily installments to zero at period end (Fast Credit verified scenario)
- * 4. 'custom_tranches' - Multi-stage utilization slices where outstanding balance varies across days
- */
-
 export const OVERDRAFT_SCENARIOS = [
   {
     id: 'constant',
@@ -38,7 +26,7 @@ export const OVERDRAFT_DEFAULTS = {
   amountUtilized: 200000,
   annualRate: 12,
   duration: 30,
-  durationUnit: 'days', // 'days' | 'months'
+  durationUnit: 'days',
   scenario: 'constant',
 };
 
@@ -69,7 +57,6 @@ export function calculateOverdraft({
     return createEmptyODResult('Please enter a valid annual interest rate between 0% and 60%.');
   }
 
-  // Handle custom tranches mode vs standard modes
   if (scenario === 'custom_tranches') {
     if (!Array.isArray(tranches) || tranches.length === 0) {
       return createEmptyODResult('Add at least one utilization period to calculate variable overdraft interest.');

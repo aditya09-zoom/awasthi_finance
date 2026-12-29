@@ -1,13 +1,6 @@
-/**
- * Reusable Wave Skeleton Component — AWASTHI FINANCE
- *
- * Pure CSS GPU-composited wave animation (no MUI dependency required).
- * Supports `wave`, `pulse`, and `none` animations and `rectangular`,
- * `rounded`, `circular`, and `text` variants.
- */
 export default function Skeleton({
-  animation = 'wave', // 'wave' | 'pulse' | 'none'
-  variant = 'rectangular', // 'rectangular' | 'rounded' | 'circular' | 'text'
+  animation = 'wave',
+  variant = 'rectangular',
   width,
   height,
   className = '',
@@ -42,9 +35,6 @@ export default function Skeleton({
   );
 }
 
-/**
- * Reusable Card Wave Skeleton matching BlogCard / LoanCard dimensions to prevent CLS.
- */
 export function CardSkeleton({ className = '' }) {
   return (
     <div

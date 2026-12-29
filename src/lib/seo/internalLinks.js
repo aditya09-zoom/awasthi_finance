@@ -1,7 +1,3 @@
-/**
- * Internal Link Helpers — Resolves Contextual Related Pages & Blog Articles
- */
-
 import { INTERNAL_LINK_MAP } from '@/data/seo/internalLinkMap';
 import { getPublishedBlogs } from '@/data/blogs';
 

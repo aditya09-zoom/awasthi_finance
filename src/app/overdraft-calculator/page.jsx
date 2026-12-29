@@ -28,7 +28,7 @@ export default function OverdraftCalculatorPage() {
           image: '/images/services/overdraft-calculator.webp',
         })}
       />
-      {/* Header Banner Matching Homepage Design & Layout */}
+
       <PageHeroShell
         ariaLabel="Overdraft Interest Calculator Hero"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -58,7 +58,6 @@ export default function OverdraftCalculatorPage() {
         </Link>
       </PageHeroShell>
 
-      {/* Interactive Overdraft Calculator */}
       <section className="py-12 sm:py-16 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <OverdraftCalculator />

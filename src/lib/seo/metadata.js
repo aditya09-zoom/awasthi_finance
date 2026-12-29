@@ -1,7 +1,3 @@
-/**
- * Centralized Next.js App Router Metadata Builder — AWASTHI FINANCE
- */
-
 import { PAGE_METADATA } from '@/data/seo/pageMetadata';
 import { KEYWORD_MAP } from '@/data/seo/keywordMap';
 import {

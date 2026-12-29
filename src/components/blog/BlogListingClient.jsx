@@ -4,11 +4,6 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import BlogCard from '@/components/blog/BlogCard';
 
-/**
- * Clean, distraction-free Blog Listing Grid (no filters, no search bar, no sidebar).
- * Shows 2 columns on mobile, 2 on tablet, and 3 on desktop.
- * Automatically activates "Load More Articles" when published count exceeds `initialCount`.
- */
 export default function BlogListingClient({ posts = [], initialCount = 12, pageSize = 6 }) {
   const [visibleCount, setVisibleCount] = useState(initialCount);
   const visiblePosts = posts.slice(0, visibleCount);

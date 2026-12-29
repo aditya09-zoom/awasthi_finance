@@ -71,7 +71,6 @@ export default async function BlogDetailPage({ params }) {
     <div>
       <JsonLd data={schemas} />
 
-      {/* Unified Obsidian-Navy Hero With Unique 16:9 Cover Image Card */}
       <PageHeroShell
         ariaLabel={`${post.title} Hero`}
         breadcrumbs={<Breadcrumbs items={breadcrumbs} light />}
@@ -120,10 +119,9 @@ export default async function BlogDetailPage({ params }) {
         </Link>
       </PageHeroShell>
 
-      {/* Main Readable Article Body */}
       <article className="py-10 sm:py-16 bg-surface">
         <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-          {/* Key Takeaways */}
+
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
             <aside
               aria-label="Key takeaways"
@@ -147,7 +145,6 @@ export default async function BlogDetailPage({ params }) {
             </aside>
           )}
 
-          {/* Structured Sections */}
           <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200/90 shadow-card space-y-7 sm:space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
@@ -277,7 +274,6 @@ export default async function BlogDetailPage({ params }) {
               </section>
             ))}
 
-            {/* Informational Disclaimer */}
             <aside
               aria-label="Informational disclaimer"
               className="rounded-2xl bg-surface border border-slate-200 p-4 sm:p-5 flex items-start gap-3 text-xs sm:text-sm text-slatepro"
@@ -289,7 +285,6 @@ export default async function BlogDetailPage({ params }) {
             </aside>
           </div>
 
-          {/* Relevant FAQs */}
           {post.faqs && post.faqs.length > 0 && (
             <section aria-label="Frequently asked questions" className="pt-4 space-y-5">
               <h2 className="font-heading text-2xl font-bold text-navy text-center">
@@ -299,7 +294,6 @@ export default async function BlogDetailPage({ params }) {
             </section>
           )}
 
-          {/* Previous / Next Article Navigation — Compact 2-Column Native Bar */}
           {(prev || next) && (
             <nav
               aria-label="Article navigation"
@@ -345,7 +339,6 @@ export default async function BlogDetailPage({ params }) {
         </div>
       </article>
 
-      {/* Recommended Articles (Always 3 unique, relevant, non-self posts) */}
       {recommended.length > 0 && (
         <section
           aria-label="Recommended Articles"

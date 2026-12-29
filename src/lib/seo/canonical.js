@@ -1,8 +1,3 @@
-/**
- * Canonical Domain & Absolute URL Helpers — AWASTHI FINANCE
- * Single preferred HTTPS origin to eliminate WWW / non-WWW / trailing-slash conflicts.
- */
-
 export const SITE_URL = 'https://www.awasthifinance.in';
 export const SITE_NAME = 'AWASTHI FINANCE';
 export const SITE_TAGLINE = 'TRUSTED FINANCE PARTNER';

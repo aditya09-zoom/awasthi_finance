@@ -25,7 +25,6 @@ import {
 } from '@/data/testimonials';
 import { ALL_FAQS } from '@/data/faq';
 
-/* 6F. Financial Partners Section */
 export function PartnersSection() {
   return (
     <section className="py-16 sm:py-20 bg-surface border-t border-slate-200/70">
@@ -101,7 +100,6 @@ export function PartnersSection() {
   );
 }
 
-/* 6G. How It Works (4-Step Customer Journey) */
 const JOURNEY_STEPS = [
   {
     step: '01',
@@ -179,7 +177,6 @@ export function HowItWorksSection() {
   );
 }
 
-/* 6H. Testimonials / Client Experience Section (Zero fabricated customer reviews!) */
 export function TestimonialsSection() {
   return (
     <section className="py-16 sm:py-20 bg-white border-t border-slate-200/70">
@@ -276,7 +273,6 @@ export function TestimonialsSection() {
   );
 }
 
-/* 6I. Homepage & Sitewide FAQ Preview */
 export function FAQPreviewSection({
   badge = 'Common Questions',
   title = 'Frequently Asked Questions',
@@ -308,7 +304,6 @@ export function FAQPreviewSection({
   );
 }
 
-/* 6J. Bottom Contact CTA Banner */
 export function ContactCTASection() {
   return <ContactCTAClient />;
 }

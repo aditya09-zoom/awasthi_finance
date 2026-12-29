@@ -17,12 +17,6 @@ import {
 } from '@/lib/validation';
 import { getWhatsAppUrl } from '@/data/contact';
 
-/**
- * Validated Contact & Loan Enquiry Form (Section 10 & Section 14)
- * - Uses React Hook Form with strict inline validation
- * - Encodes formatted enquiry via encodeURIComponent into wa.me URL
- * - Truthfully notifies user to send the pre-filled message in WhatsApp (never claims saved/submitted prematurely)
- */
 export default function ContactEnquiryForm({
   defaultLoanType = '',
   defaultLoanAmount = '',
@@ -69,7 +63,7 @@ export default function ContactEnquiryForm({
 
   const onSubmit = async (values) => {
     setWhatsappHandoffUrl('');
-    // Brief genuine preparation step for UI feedback and duplicate-click prevention
+
     await new Promise((resolve) => setTimeout(resolve, 350));
 
     const formattedMessage = formatWhatsAppEnquiryMessage(values);
@@ -90,7 +84,7 @@ export default function ContactEnquiryForm({
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {/* 1. Full Name */}
+
           <div>
             <label htmlFor="enquiry-fullName" className="block text-sm font-semibold text-navy mb-1.5">
               Full Name <span className="text-amber-700">*</span>
@@ -115,7 +109,6 @@ export default function ContactEnquiryForm({
             )}
           </div>
 
-          {/* 2. Mobile Number */}
           <div>
             <label htmlFor="enquiry-mobileNumber" className="block text-sm font-semibold text-navy mb-1.5">
               Mobile Number (10-digit India) <span className="text-amber-700">*</span>
@@ -152,7 +145,7 @@ export default function ContactEnquiryForm({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {/* 3. Email Address */}
+
           <div>
             <label htmlFor="enquiry-email" className="block text-sm font-semibold text-navy mb-1.5">
               Email Address <span className="text-amber-700">*</span>
@@ -177,7 +170,6 @@ export default function ContactEnquiryForm({
             )}
           </div>
 
-          {/* 4. Loan Type */}
           <div>
             <label htmlFor="enquiry-loanType" className="block text-sm font-semibold text-navy mb-1.5">
               Loan / Service Type <span className="text-amber-700">*</span>
@@ -207,7 +199,6 @@ export default function ContactEnquiryForm({
           </div>
         </div>
 
-        {/* 5. Required Loan Amount */}
         <div>
           <label htmlFor="enquiry-loanAmount" className="block text-sm font-semibold text-navy mb-1.5">
             Required Loan Amount (₹) <span className="text-amber-700">*</span>
@@ -246,7 +237,6 @@ export default function ContactEnquiryForm({
           )}
         </div>
 
-        {/* 6. Optional Message */}
         <div>
           <label htmlFor="enquiry-message" className="block text-sm font-semibold text-navy mb-1.5">
             Message / Requirement Notes (Optional)
@@ -267,7 +257,6 @@ export default function ContactEnquiryForm({
           )}
         </div>
 
-        {/* Privacy Notice */}
         <p className="text-xs text-slatepro leading-relaxed flex items-start gap-2">
           <ShieldCheck className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" aria-hidden="true" />
           <span>
@@ -282,7 +271,6 @@ export default function ContactEnquiryForm({
           </span>
         </p>
 
-        {/* Submit to WhatsApp Button */}
         <div className="pt-1 flex flex-wrap items-center gap-3">
           <button
             type="submit"
@@ -317,7 +305,6 @@ export default function ContactEnquiryForm({
           )}
         </div>
 
-        {/* Honest Post-Redirect Notice (Never claims enquiry was submitted before user sends in WhatsApp!) */}
         {whatsappHandoffUrl && (
           <div
             role="status"

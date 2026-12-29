@@ -1,7 +1,3 @@
-/**
- * Form Validation Rules & WhatsApp Enquiry Message Builder
- */
-
 export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 export const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 

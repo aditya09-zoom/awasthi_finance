@@ -86,7 +86,7 @@ export default async function GuideDetailPage({ params }) {
 
       <article className="py-14 sm:py-16 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* AEO Direct Answer Summary Box */}
+
           {guide.quickAnswer && (
             <aside
               aria-label="Key takeaway summary"

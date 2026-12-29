@@ -1,7 +1,3 @@
-/**
- * Comprehensive Categorized FAQs — AWASTHI FINANCE
- */
-
 export const FAQ_CATEGORIES = [
   'All',
   'General & Process',

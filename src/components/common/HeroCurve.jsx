@@ -1,9 +1,8 @@
 import { useId } from 'react';
 
-
 export default function HeroCurve({
   fill = '#F8FAFC',
-  size = 'md', // 'md' | 'lg'
+  size = 'md',
   goldAccent = true,
   className = '',
 }) {
@@ -44,7 +43,6 @@ export default function HeroCurve({
           </linearGradient>
         </defs>
 
-        {/* Soft Ambient Gold Back Wave */}
         {goldAccent && (
           <path
             d="M0 54C260 112 520 118 800 66C1060 18 1270 16 1440 50V120H0V54Z"
@@ -52,20 +50,17 @@ export default function HeroCurve({
           />
         )}
 
-        {/* Delicate Translucent Silk Mid-Layer */}
         <path
           d="M0 64C240 116 540 114 820 68C1070 28 1275 26 1440 58V120H0V64Z"
           fill={fill}
           fillOpacity="0.32"
         />
 
-        {/* Crisp Foreground Curve Matching Next Section Background */}
         <path
           d="M0 72C260 120 560 120 840 74C1090 34 1280 34 1440 66V121H0V72Z"
           fill={fill}
         />
 
-        {/* Signature Tapered Gold Contour Ribbon Along the Curve */}
         {goldAccent && (
           <path
             d="M0 72C260 120 560 120 840 74C1090 34 1280 34 1440 66"

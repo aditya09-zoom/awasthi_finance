@@ -23,7 +23,7 @@ export default function ServicesCatalogClient() {
 
   return (
     <div className="space-y-10">
-      {/* Accessible Category Filter Pills */}
+
       <div
         role="group"
         aria-label="Filter loan services by category"
@@ -49,7 +49,6 @@ export default function ServicesCatalogClient() {
         })}
       </div>
 
-      {/* Loan Grid */}
       <CardGrid variant="three">
         {filteredServices.map((service, idx) => (
           <LoanCard key={service.id} service={service} index={idx} />

@@ -3,7 +3,7 @@ import Skeleton, { CardSkeleton } from '@/components/common/Skeleton';
 export default function BlogLoading() {
   return (
     <div>
-      {/* Compact Navy Hero Skeleton */}
+
       <section className="bg-[#0B1224] py-14 sm:py-16">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-4">
@@ -18,7 +18,6 @@ export default function BlogLoading() {
         </div>
       </section>
 
-      {/* 2-col Mobile / 3-col Desktop Card Grid Skeleton */}
       <section className="py-10 sm:py-16 lg:py-20 bg-surface">
         <div className="max-w-container mx-auto px-3 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6 lg:gap-8">

@@ -50,7 +50,7 @@ export default function EMICalculator({
   const [loanAmountInput, setLoanAmountInput] = useState(String(initialAmount));
   const [annualRateInput, setAnnualRateInput] = useState(String(initialRate));
   const [tenureInput, setTenureInput] = useState(String(initialTenure));
-  const [tenureUnit, setTenureUnit] = useState(initialUnit); // 'years' | 'months'
+  const [tenureUnit, setTenureUnit] = useState(initialUnit);
   const [startMonthIndex, setStartMonthIndex] = useState(initialDate.month);
   const [startYear, setStartYear] = useState(initialDate.year);
   const [expandedYears, setExpandedYears] = useState({});
@@ -122,9 +122,9 @@ export default function EMICalculator({
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      {/* Main Calculator Grid */}
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
-        {/* Left Column: Interactive Inputs & Sliders */}
+
         <Reveal direction="left" className="lg:col-span-7 flex flex-col min-w-0">
           <div className="flex-1 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-card border border-slate-200/90 flex flex-col justify-between gap-6 sm:gap-7 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -150,7 +150,6 @@ export default function EMICalculator({
             </button>
           </div>
 
-          {/* 1. Loan Amount */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="emi-loan-amount" className="text-sm font-semibold text-navy">
@@ -195,7 +194,6 @@ export default function EMICalculator({
             </div>
           </div>
 
-          {/* 2. Annual Interest Rate */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="emi-interest-rate" className="text-sm font-semibold text-navy">
@@ -238,7 +236,6 @@ export default function EMICalculator({
             </div>
           </div>
 
-          {/* 3. Loan Tenure + Months / Years Toggle */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -319,7 +316,6 @@ export default function EMICalculator({
             </div>
           </div>
 
-          {/* 4. Schedule Start Date (Full Page Mode) */}
           {!compactPreview && (
             <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -366,7 +362,6 @@ export default function EMICalculator({
             </div>
           )}
 
-          {/* Validation Feedback */}
           {!result.isValid && (
             <div
               role="alert"
@@ -379,7 +374,6 @@ export default function EMICalculator({
           </div>
         </Reveal>
 
-        {/* Right Column: Real-Time EMI Summary & Pie Breakdown */}
         <Reveal direction="right" delay={0.08} className="lg:col-span-5 flex flex-col min-w-0">
           <div className="flex-1 bg-navy text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-card-hover border border-gold/30 flex flex-col justify-between gap-5 sm:gap-6 min-w-0">
           <div className="text-center pb-5 border-b border-white/10">
@@ -399,7 +393,6 @@ export default function EMICalculator({
             </p>
           </div>
 
-          {/* Interactive Donut Chart */}
           <figure className="w-full" aria-label="Principal versus total interest breakdown chart">
             <div className="h-52 w-full">
               {result.isValid ? (
@@ -449,7 +442,6 @@ export default function EMICalculator({
             </figcaption>
           </figure>
 
-          {/* Breakdown Metrics */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/5 border border-white/10">
               <span className="text-xs sm:text-sm text-slate-300 inline-flex items-center gap-2">
@@ -482,7 +474,6 @@ export default function EMICalculator({
             </div>
           </div>
 
-          {/* CTA Buttons */}
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             {compactPreview ? (
               <>
@@ -509,10 +500,9 @@ export default function EMICalculator({
         </Reveal>
       </div>
 
-      {/* Full Page Extras: Yearly Bar Chart + Expandable Amortization Schedule Table */}
       {!compactPreview && result.isValid && result.yearlySchedule.length > 0 && (
         <div className="space-y-10">
-          {/* Annual Principal vs Interest Stacked Chart */}
+
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90">
             <div className="mb-6">
               <h3 className="font-heading text-xl font-bold text-navy">
@@ -549,7 +539,6 @@ export default function EMICalculator({
             </div>
           </div>
 
-          {/* Expandable Year-wise & Month-wise Amortization Table */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>

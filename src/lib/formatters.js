@@ -1,7 +1,3 @@
-/**
- * Currency & Number Formatting Utilities (Indian & Standard Formats)
- */
-
 const inrFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',

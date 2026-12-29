@@ -5,12 +5,6 @@ import Image from 'next/image';
 import { ShieldCheck } from 'lucide-react';
 import Skeleton from '@/components/common/Skeleton';
 
-/**
- * Optimized Next.js Image wrapper with wave skeleton loading & broken-image fallback.
- * - Priority / LCP images render immediately without opacity delay (`fetchPriority="high"`).
- * - Below-the-fold images lazy-load (`loading="lazy"`, `decoding="async"`).
- * - Prevents CLS via fixed aspect/dimensions.
- */
 export default function ImageSkeleton({
   src,
   alt,

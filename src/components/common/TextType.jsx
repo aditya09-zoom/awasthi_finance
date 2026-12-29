@@ -13,24 +13,15 @@ const CURSOR_GLYPH_MAP = {
   block: '█',
 };
 
-/**
- * Reusable TextType typing animation component for Next.js App Router.
- *
- * - SSR-safe & hydration-safe: renders the first phrase statically on initial render
- *   so SEO crawlers and first-paint users always read meaningful copy.
- * - Zero CLS: reserves exact layout height using the longest phrase when `reserveSpace` is true.
- * - Accessible: honors `prefers-reduced-motion` and exposes a stable `.sr-only` heading text
- *   while hiding character-by-character mutations from assistive tech.
- */
 export default function TextType({
   text = [],
   typingSpeed = DEFAULT_TYPING_SPEED,
   pauseDuration = DEFAULT_PAUSE_DURATION,
   deletingSpeed = DEFAULT_DELETING_SPEED,
-  deleteMode = 'backspace', // 'backspace' | 'word' | 'clear'
-  typeEffect = 'none', // 'none' | 'fade'
+  deleteMode = 'backspace',
+  typeEffect = 'none',
   mistakes = 0,
-  cursorStyle = 'underscore', // 'underscore' | 'bar' | 'block'
+  cursorStyle = 'underscore',
   cursorGlide = true,
   showCursor = true,
   cursorColor = 'currentColor',
@@ -61,14 +52,12 @@ export default function TextType({
   const [isVisible, setIsVisible] = useState(!startOnVisible);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  // Start on the full first phrase so SSR HTML === initial client HTML (zero hydration mismatch)
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState(phrases[0] || '');
-  const [phase, setPhase] = useState('pausing'); // 'typing' | 'pausing' | 'deleting'
+  const [phase, setPhase] = useState('pausing');
   const [isIdleBlink, setIsIdleBlink] = useState(true);
   const [mistakeChar, setMistakeChar] = useState('');
 
-  // Client mount & prefers-reduced-motion check
   useEffect(() => {
     setHasMounted(true);
 
@@ -86,7 +75,6 @@ export default function TextType({
     return () => mq.removeListener(updatePreference);
   }, []);
 
-  // Reset cleanly if phrase array identity/content meaningfully changes
   const phrasesKey = phrases.join('\u0000');
   useEffect(() => {
     setPhraseIndex(0);
@@ -94,10 +82,9 @@ export default function TextType({
     setMistakeChar('');
     setPhase('pausing');
     setIsIdleBlink(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [phrasesKey]);
 
-  // IntersectionObserver to start animation when visible
   useEffect(() => {
     if (!hasMounted || !startOnVisible) {
       if (hasMounted) setIsVisible(true);
@@ -124,7 +111,6 @@ export default function TextType({
     return () => observer.disconnect();
   }, [hasMounted, startOnVisible]);
 
-  // Main typing engine
   useEffect(() => {
     if (!hasMounted || !isVisible || prefersReducedMotion || phrases.length <= 1) {
       return;
@@ -157,7 +143,7 @@ export default function TextType({
             const lastSpace = trimmed.lastIndexOf(' ');
             setDisplayedText(lastSpace === -1 ? '' : trimmed.slice(0, lastSpace + 1));
           } else {
-            // Default: backspace
+
             setDisplayedText((prev) => prev.slice(0, -1));
           }
         }, deletingSpeed);
@@ -165,7 +151,7 @@ export default function TextType({
     } else if (phase === 'typing') {
       setIsIdleBlink(false);
       if (mistakeChar) {
-        // Erase temporary mistake character before typing the real one
+
         timerId = window.setTimeout(() => {
           setMistakeChar('');
         }, Math.max(deletingSpeed, 60));
@@ -238,10 +224,9 @@ export default function TextType({
 
   return (
     <Component ref={containerRef} className={`af-text-type ${className}`}>
-      {/* Stable text for screen readers and SEO crawlers */}
+
       <span className="sr-only">{srOnlyText || `${prefix}${phrases[0] || ''}`}</span>
 
-      {/* Visual typing layer with optional height-reserving ghost span to prevent CLS */}
       <span
         aria-hidden="true"
         className={reserveSpace ? 'grid items-start' : 'inline'}

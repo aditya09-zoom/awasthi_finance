@@ -4,16 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
 
-/**
- * Reusable AWASTHI FINANCE Button with genuine loading spinner & duplicate-click protection.
- */
 export default function Button({
   children,
   href,
   onClick,
   type = 'button',
-  variant = 'gold', // 'gold' | 'navy' | 'outline' | 'outlineLight' | 'whatsapp'
-  size = 'md', // 'sm' | 'md' | 'lg'
+  variant = 'gold',
+  size = 'md',
   loading = false,
   disabled = false,
   external = false,
@@ -73,7 +70,7 @@ export default function Button({
       if (onClick) {
         onClick(e);
       }
-      // Show subtle genuine transition spinner only if navigating to a distinct path
+
       if (typeof window !== 'undefined' && window.location.pathname !== href.split('?')[0]) {
         setNavLoading(true);
         setTimeout(() => setNavLoading(false), 1200);

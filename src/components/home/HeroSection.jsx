@@ -46,7 +46,7 @@ const COMMITMENT_META = [
 
 const CARD_POSITIONS = [
   {
-    // Front card
+
     rotate: -4,
     x: '-18%',
     y: '0%',
@@ -55,7 +55,7 @@ const CARD_POSITIONS = [
     opacity: 1,
   },
   {
-    // Middle card
+
     rotate: 0.5,
     x: '7%',
     y: '1.5%',
@@ -64,7 +64,7 @@ const CARD_POSITIONS = [
     opacity: 0.92,
   },
   {
-    // Back card
+
     rotate: 4.5,
     x: '27%',
     y: '3.5%',
@@ -153,7 +153,7 @@ export default function HeroSection() {
       aria-label="AWASTHI FINANCE Hero"
       className="relative bg-[#0B1224] text-white overflow-hidden pt-16 pb-28 sm:pt-20 sm:pb-32 lg:pt-24 lg:pb-36"
     >
-      {/* Dedicated Hero Background Layer (Ambient Glows + Contained Fluid Cursor) */}
+
       <HeroSplashLayer containerRef={heroRef}>
         <div className="absolute -top-32 right-[18%] w-[26rem] h-[26rem] rounded-full bg-navy-light/55 blur-3xl" />
         <div className="absolute -bottom-28 -left-20 w-[22rem] h-[22rem] rounded-full bg-gold/10 blur-3xl" />
@@ -161,7 +161,7 @@ export default function HeroSection() {
 
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-          {/* Left Column: Bold Stacked Display Headline + Supporting Copy + Inline Form */}
+
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
@@ -247,7 +247,6 @@ export default function HeroSection() {
             </form>
           </motion.div>
 
-          {/* Right Column: Interactive Fanned Glassmorphic Card Deck */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
@@ -264,7 +263,7 @@ export default function HeroSection() {
                   : 'Client experience commitments'
               }
             >
-              {/* Soft Ambient Color Orbs Behind the Frosted Rear Cards */}
+
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute top-[18%] right-[24%] w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-amber-500/35 blur-2xl"
@@ -311,7 +310,7 @@ export default function HeroSection() {
                         : 'bg-[#101A33]/60 border-white/15 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.65)] hover:border-gold/40'
                     }`}
                   >
-                    {/* Make background cards clickable to bring forward */}
+
                     {!isFront && (
                       <button
                         type="button"
@@ -321,7 +320,6 @@ export default function HeroSection() {
                       />
                     )}
 
-                    {/* Circular Avatar / Medallion */}
                     <div
                       aria-hidden={!isFront || undefined}
                       className={`relative w-20 h-20 sm:w-28 sm:h-28 rounded-full flex items-center justify-center overflow-hidden shrink-0 border-2 ${
@@ -359,7 +357,6 @@ export default function HeroSection() {
                       )}
                     </div>
 
-                    {/* Quote */}
                     <p
                       aria-hidden={!isFront || undefined}
                       className={`mt-5 sm:mt-6 text-[0.8125rem] sm:text-[0.95rem] italic leading-relaxed transition-opacity duration-300 ${
@@ -369,7 +366,6 @@ export default function HeroSection() {
                       {card.quote}
                     </p>
 
-                    {/* Attribution Line */}
                     <p
                       aria-hidden={!isFront || undefined}
                       className={`mt-5 sm:mt-6 text-[0.7rem] sm:text-[0.8125rem] font-semibold tracking-wide transition-colors duration-300 ${
@@ -383,7 +379,6 @@ export default function HeroSection() {
               })}
             </div>
 
-            {/* Subtle Accessible Card Switcher Dots */}
             <div className="mt-4 flex items-center gap-2" role="group" aria-label="Select card">
               {cards.map((card, idx) => {
                 const selected = idx === activeIndex;
@@ -409,7 +404,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Signature Layered Gold-Accented Curve Into TrustBanner (#FFFFFF) */}
       <HeroCurve fill="#FFFFFF" size="lg" />
     </section>
   );

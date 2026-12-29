@@ -7,10 +7,6 @@ import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { getWhatsAppUrl, getCallHref, hasConfiguredPhone } from '@/data/contact';
 import Link from 'next/link';
 
-/**
- * Floating Contact Widget (WhatsApp + Call) on Desktop/Tablet only.
- * Hidden on mobile (< 768px) where StickyBottomBar provides quick contact actions.
- */
 export default function FloatingContact() {
   const prefersReducedMotion = useReducedMotion();
   const [showPhoneNotice, setShowPhoneNotice] = useState(false);
@@ -57,7 +53,6 @@ export default function FloatingContact() {
         </div>
       )}
 
-      {/* Call Action */}
       <motion.a
         href={getCallHref()}
         onClick={handleCallClick}
@@ -69,7 +64,6 @@ export default function FloatingContact() {
         <FaPhoneAlt className="w-6 h-6 text-gold shrink-0" aria-hidden="true" />
       </motion.a>
 
-      {/* WhatsApp Action with subtle float */}
       <motion.a
         href={getWhatsAppUrl()}
         target="_blank"
