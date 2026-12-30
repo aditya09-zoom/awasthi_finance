@@ -1,5 +1,6 @@
 import {
   Clock,
+  ExternalLink,
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
@@ -123,13 +124,22 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <a
+                    href={CONTACT_CONFIG.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/40 transition-colors group"
+                  >
                     <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-white">Advisory Coverage</p>
+                      <p className="font-bold text-white flex items-center gap-1.5">
+                        Office Address
+                        <ExternalLink className="w-3.5 h-3.5 text-gold opacity-80 group-hover:opacity-100" aria-hidden="true" />
+                      </p>
                       <p className="text-xs text-slate-300 mt-0.5">{CONTACT_CONFIG.officeLocation}</p>
+                      <p className="text-[11px] font-semibold text-gold mt-1.5">Open in Google Maps</p>
                     </div>
-                  </div>
+                  </a>
                 </div>
               </div>
 

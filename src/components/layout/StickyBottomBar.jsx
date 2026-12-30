@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { FileText, X } from 'lucide-react';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { getWhatsAppUrl, getCallHref, hasConfiguredPhone } from '@/data/contact';
+import { openApplyModal } from '@/lib/applyModal';
 
 export default function StickyBottomBar() {
   const [showPhoneToast, setShowPhoneToast] = useState(false);
@@ -63,13 +64,14 @@ export default function StickyBottomBar() {
           <span>WhatsApp</span>
         </a>
 
-        <Link
-          href="/apply"
+        <button
+          type="button"
+          onClick={() => openApplyModal()}
           className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2.5 rounded-xl bg-gold text-navy font-bold text-xs shadow-gold active:scale-[0.98] transition-transform"
         >
           <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Apply Now</span>
-        </Link>
+        </button>
       </nav>
     </div>
   );

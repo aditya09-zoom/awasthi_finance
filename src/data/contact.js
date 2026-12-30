@@ -1,13 +1,17 @@
 export const CONTACT_CONFIG = {
   brandName: 'AWASTHI FINANCE',
   tagline: 'TRUSTED FINANCE PARTNER',
-  phoneNumber: '+917840008771',
+  phoneNumber: '+918920420668',
 
-  phoneDisplay: '+91 78400 08771',
-  whatsappNumber: '917840008771',
+  phoneDisplay: '+91 89204 20668',
+  whatsappNumber: '918920420668',
   email: '',
 
-  officeLocation: 'India — Personal & Commercial Loan Advisory Desk',
+  officeLocation:
+    'Shop No. O-6, First Floor, Jugved Complex, Gejha Road, Bhangel, Noida Sector 110',
+  googleMapsUrl: 'https://maps.app.goo.gl/1txBd975zwDBLUzHA',
+  googleMapsEmbedUrl:
+    'https://maps.google.com/maps?q=Awasthi%20Finance%2C%20Shop%20No.%20O-6%2C%20First%20Floor%2C%20Jugved%20Complex%2C%20Gejha%20Road%2C%20Bhangel%2C%20Noida%20Sector%20110&t=&z=16&ie=UTF8&iwloc=&output=embed',
   workingHours: 'Monday – Saturday: 10:00 AM – 7:00 PM IST',
   defaultWhatsAppGreeting:
     "Hi! I'm interested in your loan services. Can you help me?",

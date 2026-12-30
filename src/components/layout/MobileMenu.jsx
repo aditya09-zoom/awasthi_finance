@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+import { openApplyModal } from '@/lib/applyModal';
 import {
   LOAN_DROPDOWN_GROUPS,
   CALCULATOR_DROPDOWN_ITEMS,
@@ -220,13 +221,17 @@ export default function MobileMenu({ isOpen, onClose }) {
                   Configure official phone number in <code>src/data/contact.js</code>, or connect instantly via Apply Now / WhatsApp below.
                 </p>
               )}
-              <Link
-                href="/apply"
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openApplyModal();
+                }}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold text-navy font-bold text-sm shadow-gold hover:bg-gold-light transition-colors"
               >
                 <span>Apply Now</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+              </button>
               <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={getCallHref()}

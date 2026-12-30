@@ -15,6 +15,9 @@ import ImageSkeleton from '@/components/common/ImageSkeleton';
 import BorderBeamCard from '@/components/common/BorderBeamCard';
 import BorderBeam from '@/components/common/BorderBeam';
 import ContactCTAClient from '@/components/home/ContactCTAClient';
+import TestimonialsSlider from '@/components/home/TestimonialsSlider';
+import PartnersDirectory from '@/components/partners/PartnersDirectory';
+import PartnersSlider from '@/components/partners/PartnersSlider';
 import {
   VERIFIED_PARTNERS,
   LENDING_INSTITUTION_CATEGORIES,
@@ -31,32 +34,24 @@ export function PartnersSection() {
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            badge="Institutional Lending Ecosystem"
-            title="Regulated Lending Channels We Facilitate Across"
-            subtitle="We help borrowers prepare structured applications tailored to regulated banking and NBFC evaluation frameworks."
+            badge={VERIFIED_PARTNERS.length > 0 ? 'Our Financial Partners' : 'Institutional Lending Ecosystem'}
+            title={
+              VERIFIED_PARTNERS.length > 0
+                ? 'Our Banking & Financial Partners'
+                : 'Regulated Lending Channels We Facilitate Across'
+            }
+            subtitle={
+              VERIFIED_PARTNERS.length > 0
+                ? 'We facilitate loan applications across leading Government Banks, Private Banks, and RBI-registered NBFCs. Final sanction and terms remain at each lender’s discretion.'
+                : 'We help borrowers prepare structured applications tailored to regulated banking and NBFC evaluation frameworks.'
+            }
           />
         </Reveal>
 
         {VERIFIED_PARTNERS.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {VERIFIED_PARTNERS.map((partner) => (
-              <div
-                key={partner.id}
-                className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card flex flex-col items-center text-center"
-              >
-                <ImageSkeleton
-                  src={partner.logo}
-                  alt={`${partner.name} logo`}
-                  width={200}
-                  height={100}
-                  imageFit="object-contain"
-                  wrapperClassName="w-32 h-16 bg-transparent"
-                />
-                <p className="text-sm font-bold text-navy mt-3">{partner.name}</p>
-                <p className="text-xs text-slatepro">{partner.category}</p>
-              </div>
-            ))}
-          </div>
+          <Reveal delay={0.08}>
+            <PartnersSlider partners={VERIFIED_PARTNERS} />
+          </Reveal>
         ) : (
           <CardGrid variant="four">
             {LENDING_INSTITUTION_CATEGORIES.map((cat, idx) => (
@@ -191,44 +186,16 @@ export function TestimonialsSection() {
             }
             subtitle={
               VERIFIED_TESTIMONIALS.length > 0
-                ? 'Authentic experiences shared with written permission by AWASTHI FINANCE clients.'
+                ? 'Authentic 5-star reviews shared by AWASTHI FINANCE clients on Google Maps.'
                 : 'We uphold strict authenticity—never publishing fabricated testimonials—and hold every consultation to three verifiable service standards.'
             }
           />
         </Reveal>
 
         {VERIFIED_TESTIMONIALS.length > 0 ? (
-          <CardGrid variant="threeCompact">
-            {VERIFIED_TESTIMONIALS.map((item, idx) => (
-              <blockquote
-                key={item.id}
-                className={`bg-surface rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-slate-200/90 shadow-card flex flex-col justify-between ${
-                  VERIFIED_TESTIMONIALS.length === 3 && idx === 2 ? 'col-span-2 md:col-span-1' : ''
-                }`}
-              >
-                <p className="text-xs sm:text-base text-navy leading-relaxed italic">
-                  “{item.quote}”
-                </p>
-                <footer className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-200 flex items-center gap-3">
-                  {item.avatar && (
-                    <ImageSkeleton
-                      src={item.avatar}
-                      alt={item.name}
-                      width={96}
-                      height={96}
-                      wrapperClassName="w-10 h-10 sm:w-12 sm:h-12 rounded-full shrink-0"
-                    />
-                  )}
-                  <div>
-                    <p className="text-xs sm:text-sm font-bold text-navy">{item.name}</p>
-                    <p className="text-[11px] sm:text-xs text-slatepro">
-                      {item.role} • {item.loanCategory}
-                    </p>
-                  </div>
-                </footer>
-              </blockquote>
-            ))}
-          </CardGrid>
+          <Reveal delay={0.1}>
+            <TestimonialsSlider testimonials={VERIFIED_TESTIMONIALS} />
+          </Reveal>
         ) : (
           <CardGrid variant="threeCompact">
             {CLIENT_EXPERIENCE_COMMITMENTS.map((pillar, idx) => (

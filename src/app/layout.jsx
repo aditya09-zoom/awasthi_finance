@@ -4,7 +4,9 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import StickyBottomBar from '@/components/layout/StickyBottomBar';
 import FloatingContact from '@/components/common/FloatingContact';
+import ApplyModal from '@/components/forms/ApplyModal';
 import MotionProvider from '@/components/layout/MotionProvider';
+import AnalyticsScripts from '@/components/analytics/AnalyticsScripts';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo/canonical';
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/seo/schema';
@@ -40,6 +42,12 @@ export const metadata = {
       'max-video-preview': -1,
     },
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   openGraph: {
     title: `${SITE_NAME} — Trusted Finance Partner`,
     description:
@@ -73,6 +81,7 @@ export default function RootLayout({ children }) {
           <style>{`.af-reveal-safe{opacity:1!important;transform:none!important;}`}</style>
         </noscript>
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
+        <AnalyticsScripts />
         <MotionProvider>
           <a href="#main-content" className="skip-link">
             Skip to main content
@@ -83,6 +92,7 @@ export default function RootLayout({ children }) {
           </main>
           <Footer />
           <FloatingContact />
+          <ApplyModal />
           <StickyBottomBar />
         </MotionProvider>
       </body>

@@ -8,6 +8,7 @@ import Button from '@/components/common/Button';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import PageHeroShell from '@/components/common/PageHeroShell';
+import PartnersDirectory from '@/components/partners/PartnersDirectory';
 import { HERO_TYPING_PHRASES } from '@/data/heroTypingPhrases';
 import {
   VERIFIED_PARTNERS,
@@ -58,29 +59,11 @@ export default function PartnersPage() {
           {VERIFIED_PARTNERS.length > 0 && (
             <div>
               <SectionHeading
-                badge="Verified Empanelments"
-                title="Verified Financial Partners"
-                subtitle="Official institutional partnerships verified by AWASTHI FINANCE."
+                badge="Our Financial Partners"
+                title="Our Banking & Financial Partners"
+                subtitle="We facilitate loan applications across Government Banks, Private Banks, and RBI-registered NBFCs. Final loan approval and terms rest with the respective lender."
               />
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
-                {VERIFIED_PARTNERS.map((p) => (
-                  <div
-                    key={p.id}
-                    className="bg-white rounded-2xl p-6 border border-slate-200 shadow-card flex flex-col items-center text-center"
-                  >
-                    <ImageSkeleton
-                      src={p.logo}
-                      alt={`${p.name} logo`}
-                      width={220}
-                      height={110}
-                      imageFit="object-contain"
-                      wrapperClassName="w-36 h-16 bg-transparent"
-                    />
-                    <h3 className="font-heading text-sm font-bold text-navy mt-3">{p.name}</h3>
-                    <p className="text-xs text-slatepro mt-1">{p.category}</p>
-                  </div>
-                ))}
-              </div>
+              <PartnersDirectory partners={VERIFIED_PARTNERS} />
             </div>
           )}
 
@@ -99,7 +82,7 @@ export default function PartnersPage() {
                   borderWidth={1.5}
                   className="p-4 sm:p-7 lg:p-8 flex flex-col"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 mb-3 sm:mb-4">
+                  <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-2.5 sm:gap-4 mb-3 sm:mb-4">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-navy text-gold flex items-center justify-center shrink-0">
                       <IconMapper name={cat.iconName} className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
@@ -124,13 +107,13 @@ export default function PartnersPage() {
           <BorderBeamCard
             duration={9.5}
             borderWidth={1.5}
-            className="max-w-4xl mx-auto p-7 sm:p-10 border-2 border-gold/40 space-y-4"
+            className="max-w-4xl mx-auto p-6 sm:p-10 border-2 border-gold/40 space-y-4 text-center sm:text-left"
           >
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy bg-gold-muted px-3.5 py-1.5 rounded-full border border-gold/40">
               <ShieldCheck className="w-4 h-4 text-gold-dark" aria-hidden="true" />
               <span>Transparency &amp; Partner Verification Policy</span>
             </div>
-            <h2 className="font-heading text-2xl font-bold text-navy">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy">
               {FACILITATION_DISCLOSURE.heading}
             </h2>
             {FACILITATION_DISCLOSURE.paragraphs.map((para) => (
@@ -138,7 +121,7 @@ export default function PartnersPage() {
                 {para}
               </p>
             ))}
-            <div className="pt-2">
+            <div className="pt-2 flex justify-center sm:justify-start">
               <Button href="/apply" variant="gold">
                 <span>Discuss Suitable Options for Your Profile</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

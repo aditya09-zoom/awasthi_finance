@@ -188,7 +188,14 @@ export default function Footer() {
               <div className="space-y-2.5 text-sm text-slate-300">
                 <p className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{CONTACT_CONFIG.officeLocation}</span>
+                  <a
+                    href={CONTACT_CONFIG.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold transition-colors"
+                  >
+                    {CONTACT_CONFIG.officeLocation}
+                  </a>
                 </p>
                 <p className="flex items-start gap-2.5">
                   <Clock className="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />

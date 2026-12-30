@@ -3,6 +3,7 @@ import TrustBanner from '@/components/home/TrustBanner';
 import TrustSection from '@/components/home/TrustSection';
 import LoanServicesSection from '@/components/home/LoanServicesSection';
 import EMIPreviewSection from '@/components/home/EMIPreviewSection';
+import OfficeLocationMapSection from '@/components/home/OfficeLocationMapSection';
 import JsonLd from '@/components/seo/JsonLd';
 import {
   PartnersSection,
@@ -40,6 +41,7 @@ export default function HomePage() {
       <HowItWorksSection />
       <TestimonialsSection />
       <FAQPreviewSection />
+      <OfficeLocationMapSection />
       <ContactCTASection />
     </>
   );

@@ -19,10 +19,28 @@ export function buildOrganizationSchema() {
     },
     description:
       'Financial guidance and loan enquiry facilitation across Personal, Home, Business, Car, Used Car, Education, Property, and Securities financing, plus interactive EMI and Overdraft calculators.',
-    areaServed: {
-      '@type': 'Country',
-      name: 'India',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Shop No. O-6, First Floor, Jugved Complex, Gejha Road, Bhangel',
+      addressLocality: 'Noida',
+      addressRegion: 'Uttar Pradesh',
+      postalCode: '201304',
+      addressCountry: 'IN',
     },
+    hasMap: CONTACT_CONFIG.googleMapsUrl,
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '10:00',
+        closes: '19:00',
+      },
+    ],
+    areaServed: [
+      { '@type': 'City', name: 'Noida' },
+      { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
+      { '@type': 'Country', name: 'India' },
+    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Loan & Financial Guidance Services',

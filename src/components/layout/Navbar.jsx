@@ -18,6 +18,7 @@ import {
 } from '@/data/navigation';
 import IconMapper from '@/components/common/IconMapper';
 import MobileMenu from '@/components/layout/MobileMenu';
+import { openApplyModal } from '@/lib/applyModal';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -316,13 +317,14 @@ export default function Navbar() {
                 <FaPhoneAlt className="w-3.5 h-3.5 text-gold-dark" aria-hidden="true" />
                 <span>Contact Us</span>
               </Link>
-              <Link
-                href="/apply"
+              <button
+                type="button"
+                onClick={() => openApplyModal()}
                 className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold bg-gold text-navy shadow-gold hover:bg-gold-light transition-all"
               >
                 <span>Apply Now</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+              </button>
 
               <button
                 type="button"

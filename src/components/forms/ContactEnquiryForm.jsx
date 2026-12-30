@@ -24,6 +24,7 @@ export default function ContactEnquiryForm({
   defaultMobile = '',
   heading = 'Prepare Your Loan Enquiry',
   subheading = 'Complete the details below to open a structured, pre-filled enquiry directly in WhatsApp.',
+  embedded = false,
 }) {
   const [whatsappHandoffUrl, setWhatsappHandoffUrl] = useState('');
 
@@ -76,10 +77,16 @@ export default function ContactEnquiryForm({
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-card border border-slate-200/90">
-      <div className="mb-7">
-        <h2 className="font-heading text-2xl font-bold text-navy">{heading}</h2>
-        <p className="text-sm text-slatepro mt-1.5 leading-relaxed">{subheading}</p>
+    <div
+      className={
+        embedded
+          ? 'bg-white p-5 sm:p-7'
+          : 'bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-card border border-slate-200/90'
+      }
+    >
+      <div className={embedded ? 'mb-5' : 'mb-7'}>
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-navy">{heading}</h2>
+        <p className="text-xs sm:text-sm text-slatepro mt-1.5 leading-relaxed">{subheading}</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">

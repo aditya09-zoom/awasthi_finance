@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
+import { openApplyModalFromHref } from '@/lib/applyModal';
 
 export default function Button({
   children,
@@ -45,6 +46,25 @@ export default function Button({
   const classes = `${baseStyles} ${variants[variant] || variants.gold} ${sizes[size] || sizes.md} ${className}`;
 
   if (href) {
+    if (href.startsWith('/apply')) {
+      return (
+        <button
+          type="button"
+          disabled={isDisabled}
+          aria-label={ariaLabel}
+          onClick={(e) => {
+            if (isDisabled) return;
+            if (onClick) onClick(e);
+            openApplyModalFromHref(href);
+          }}
+          className={classes}
+          {...rest}
+        >
+          {children}
+        </button>
+      );
+    }
+
     if (external || href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:')) {
       return (
         <a
