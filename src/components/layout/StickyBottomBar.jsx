@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { FileText, X } from 'lucide-react';
-import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+import { X } from 'lucide-react';
 import { getWhatsAppUrl, getCallHref, hasConfiguredPhone } from '@/data/contact';
 import { openApplyModal } from '@/lib/applyModal';
 
@@ -11,12 +10,12 @@ export default function StickyBottomBar() {
   const [showPhoneToast, setShowPhoneToast] = useState(false);
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-navy border-t-2 border-gold/60 shadow-[0_-8px_24px_rgba(11,27,63,0.22)]">
+    <div className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 max-w-md mx-auto bg-navy/95 backdrop-blur-md border border-gold/55 rounded-full shadow-[0_10px_28px_rgba(11,27,63,0.35)]">
       {showPhoneToast && (
         <div
           role="status"
           aria-live="polite"
-          className="px-4 py-2 bg-navy-dark text-white text-xs flex items-center justify-between gap-2 border-b border-white/10"
+          className="px-4 py-2 bg-navy-dark text-white text-xs flex items-center justify-between gap-2 rounded-t-2xl border-b border-white/10"
         >
           <span>
             Set business phone in <code className="text-gold">src/data/contact.js</code> or use{' '}
@@ -37,39 +36,38 @@ export default function StickyBottomBar() {
 
       <nav
         aria-label="Mobile quick actions"
-        className="grid grid-cols-3 gap-2 px-3 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
+        className="grid grid-cols-3 gap-2 p-1.5"
       >
-
         <a
           href={getCallHref()}
+          aria-label="Call Now"
           onClick={(e) => {
             if (!hasConfiguredPhone()) {
               e.preventDefault();
               setShowPhoneToast(true);
             }
           }}
-          className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2.5 rounded-xl bg-navy-light text-white border border-white/20 font-semibold text-xs active:scale-[0.98] transition-transform"
+          className="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-full bg-navy-light text-white border border-white/20 font-semibold text-xs active:scale-95 transition-transform"
         >
-          <FaPhoneAlt className="w-3.5 h-3.5 text-gold shrink-0" aria-hidden="true" />
-          <span>Call Now</span>
+          <span>Call</span>
         </a>
 
         <a
           href={getWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2.5 rounded-xl bg-[#15803D] text-white border border-white/20 font-semibold text-xs active:scale-[0.98] transition-transform"
+          aria-label="WhatsApp"
+          className="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-full bg-[#15803D] text-white border border-white/20 font-semibold text-xs active:scale-95 transition-transform"
         >
-          <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
 
         <button
           type="button"
           onClick={() => openApplyModal()}
-          className="flex items-center justify-center gap-1.5 min-h-[44px] px-2 py-2.5 rounded-xl bg-gold text-navy font-bold text-xs shadow-gold active:scale-[0.98] transition-transform"
+          aria-label="Apply Now"
+          className="flex items-center justify-center min-h-[44px] px-3 py-2 rounded-full bg-gold text-navy font-bold text-xs shadow-gold active:scale-95 transition-transform"
         >
-          <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Apply Now</span>
         </button>
       </nav>
