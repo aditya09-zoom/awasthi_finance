@@ -1,10 +1,10 @@
 export const CONTACT_CONFIG = {
   brandName: 'AWASTHI FINANCE',
   tagline: 'TRUSTED FINANCE PARTNER',
-  phoneNumber: '+918955696338',
+  phoneNumber: '+918920420668',
 
-  phoneDisplay: '+91 89556 96338',
-  whatsappNumber: '918955696338',
+  phoneDisplay: '+91 89204 20668',
+  whatsappNumber: '918920420668',
   email: '',
 
   officeLocation:

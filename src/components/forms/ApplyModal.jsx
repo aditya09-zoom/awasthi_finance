@@ -218,20 +218,32 @@ export default function ApplyModal() {
                   >
                     Mobile Number <span className="text-amber-700">*</span>
                   </label>
-                  <input
-                    id="modal-mobile"
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel"
-                    enterKeyHint="next"
-                    placeholder="10-digit mobile number"
-                    {...register('mobileNumber', ENQUIRY_VALIDATION_RULES.mobileNumber)}
-                    className={`w-full min-h-[46px] rounded-xl border px-3.5 py-2.5 text-base sm:text-sm text-navy bg-surface focus:bg-white focus:outline-none focus:ring-2 ${
-                      errors.mobileNumber
-                        ? 'border-red-500 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-gold focus:ring-gold/30'
-                    }`}
-                  />
+                  <div className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slatepro border-r border-slate-300 pr-2.5"
+                    >
+                      +91
+                    </span>
+                    <input
+                      id="modal-mobile"
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      enterKeyHint="next"
+                      maxLength={10}
+                      placeholder="98XXXXXXXX"
+                      onInput={(e) => {
+                        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                      }}
+                      {...register('mobileNumber', ENQUIRY_VALIDATION_RULES.mobileNumber)}
+                      className={`w-full min-h-[46px] rounded-xl border pl-14 pr-3.5 py-2.5 text-base sm:text-sm text-navy bg-surface focus:bg-white focus:outline-none focus:ring-2 ${
+                        errors.mobileNumber
+                          ? 'border-red-500 focus:ring-red-200'
+                          : 'border-slate-200 focus:border-gold focus:ring-gold/30'
+                      }`}
+                    />
+                  </div>
                   {errors.mobileNumber && (
                     <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -319,24 +331,9 @@ export default function ApplyModal() {
                 />
               </div>
 
-              {whatsappUrl && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between gap-3 text-xs text-emerald-900">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                    <span>Enquiry ready! If WhatsApp didn’t open, click here:</span>
-                  </div>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold underline shrink-0"
-                  >
-                    Open WhatsApp
-                  </a>
-                </div>
-              )}
+              
 
-              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-1">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -344,19 +341,19 @@ export default function ApplyModal() {
                     setWhatsappUrl('');
                     closeModal();
                   }}
-                  className="w-full sm:w-auto min-h-[46px] px-4 py-2.5 rounded-xl text-sm font-semibold text-slatepro hover:text-navy border border-slate-200 hover:bg-slate-50 active:scale-[0.99] transition-all"
+                  className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-card active:scale-[0.99] transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold hover:bg-gold-light text-navy font-bold text-sm shadow-gold active:scale-[0.99] transition-all disabled:opacity-60"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm shadow-card active:scale-[0.99] transition-all disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                   ) : (
-                    <FaWhatsapp className="w-4 h-4" aria-hidden="true" />
+                    <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
                   )}
                   <span>Submit on WhatsApp</span>
                 </button>

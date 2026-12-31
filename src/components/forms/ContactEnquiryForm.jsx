@@ -81,7 +81,7 @@ export default function ContactEnquiryForm({
       className={
         embedded
           ? 'bg-white p-5 sm:p-7'
-          : 'bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-card border border-slate-200/90'
+          : 'bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 h-full flex flex-col justify-between'
       }
     >
       <div className={embedded ? 'mb-5' : 'mb-7'}>
@@ -134,6 +134,9 @@ export default function ContactEnquiryForm({
                 autoComplete="tel-national"
                 maxLength={10}
                 placeholder="98XXXXXXXX"
+                onInput={(e) => {
+                  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                }}
                 aria-invalid={Boolean(errors.mobileNumber)}
                 aria-describedby={errors.mobileNumber ? 'err-mobileNumber' : undefined}
                 {...register('mobileNumber', ENQUIRY_VALIDATION_RULES.mobileNumber)}
@@ -278,12 +281,12 @@ export default function ContactEnquiryForm({
           </span>
         </p>
 
-        <div className="pt-1 flex flex-wrap items-center gap-3">
+        <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
           <button
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gold text-navy font-bold text-sm sm:text-base shadow-gold hover:bg-gold-light disabled:opacity-65 disabled:cursor-not-allowed transition-all min-h-[50px]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm sm:text-base shadow-card disabled:opacity-65 disabled:cursor-not-allowed transition-all min-h-[50px]"
           >
             {isSubmitting ? (
               <>

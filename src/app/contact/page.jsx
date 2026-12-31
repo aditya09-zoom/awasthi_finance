@@ -61,10 +61,10 @@ export default function ContactPage() {
 
       <section id="direct-connect" className="py-16 sm:py-20 bg-surface">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-            <Reveal direction="left" className="lg:col-span-5 space-y-6">
-              <div className="bg-navy text-white rounded-3xl p-7 sm:p-8 shadow-card-hover border border-gold/30 space-y-6">
+            <Reveal direction="left" className="lg:col-span-5 flex">
+              <div className="w-full h-full bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-card-hover border border-gold/30 flex flex-col justify-between space-y-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-gold">
                     Direct Advisory Channels
@@ -142,23 +142,15 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
-
-              <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-card flex items-start gap-3.5">
-                <ShieldCheck className="w-6 h-6 text-gold-dark shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="text-xs sm:text-sm text-slatepro leading-relaxed">
-                  <p className="font-bold text-navy mb-1">Zero Spam &amp; Full Customer Control</p>
-                  <p>
-                    Our contact form validates your enquiry in your browser and opens WhatsApp with your message pre-filled—you review and send it yourself.
-                  </p>
-                </div>
-              </div>
             </Reveal>
 
-            <Reveal direction="right" delay={0.08} className="lg:col-span-7">
-              <ContactEnquiryForm
-                heading="Send a Loan or Consultation Enquiry"
-                subheading="Fill in your requirement below. Upon validation, WhatsApp will open with your formatted enquiry pre-filled and ready to send."
-              />
+            <Reveal direction="right" delay={0.08} className="lg:col-span-7 flex">
+              <div className="w-full h-full">
+                <ContactEnquiryForm
+                  heading="Send a Loan or Consultation Enquiry"
+                  subheading="Fill in your requirement below. Upon validation, WhatsApp will open with your formatted enquiry pre-filled and ready to send."
+                />
+              </div>
             </Reveal>
           </div>
         </div>
